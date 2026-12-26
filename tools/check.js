@@ -36,6 +36,24 @@ for (const [book, set] of Object.entries(IL.scenes)) for (const [n, s] of Object
   if (!IL.by('chapters', book + '/k' + n)) bad.push(`σκηνή ${book} ${n}: δεν υπάρχει κεφάλαιο`);
   if (!s.title || typeof s.draw !== 'function' || s.beats[0][0] !== 0 || !s.beats.every((b, i) => b[1] && b[0] < (s.beats[i + 1] || [s.dur])[0])) bad.push(`σκηνή ${book} ${n}: λάθος στοιχεία`);
 }
+// Εξάσκηση μετά από λάθος: όπου υπάρχει για ένα βιβλίο, καλύπτει όλες τις ερωτήσεις του εκτός από το write
+let drills = 0;
+for (const h of c.chapters.filter(h => IL.drills[h.bookId])) {
+  const e = m => bad.push(h.id + ', εξάσκηση: ' + m);
+  for (const g of IL.drills[h.bookId][h.n] || []) if (!Array.isArray(g) && (!g.tip || (g.o && g.i.some(x => !g.o[x[1]])))) e('λείπει tip ή λάθος επιλογή: ' + (g.q || g.i[0]));
+  for (const q of h.quiz) {
+    if (q.k === 'write') continue;
+    const list = IL.drillsFor(q).filter(x => x !== q), need = (IL.drillGroup(q) || {}).tip ? 5 : 3;
+    if (list.length < need) e(`λίγες παρόμοιες (${list.length}): ${q.q}`);
+    if (dup(list.map(x => JSON.stringify([x.q, x.a || x.answer]))).length) e('δύο φορές η ίδια άσκηση: ' + q.q);
+    for (const x of list) {
+      const m = x.k ? exercise(x) : !x.q || x.q.includes('%') || (!x.tf && (!x.wrong.length || new Set([x.answer, ...x.wrong]).size !== x.wrong.length + 1)) ? 'λάθος ερώτηση' : undefined;
+      if (m) e(`${m}: ${x.q}`);
+    }
+  }
+  drills += (IL.drills[h.bookId][h.n] || []).reduce((n, g) => n + (g.i || g).length, 0);
+}
+console.log(drills + ' ασκήσεις εξάσκησης');
 console.log(`${c.grades.length} τάξεις, ${c.subjects.length} μαθήματα, ${c.books.length} βιβλία, ${c.units.length} ενότητες, ${c.chapters.length} κεφάλαια`);
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log('Όλα εντάξει');

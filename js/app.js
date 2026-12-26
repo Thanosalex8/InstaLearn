@@ -186,47 +186,95 @@
   /* ---------- ερωτήσεις ---------- */
   let combo = 0;
   const CHEER = ['Σωστό!', 'Μπράβο!', 'Το ’χεις!', 'Τέλεια!', 'Ακριβώς!'];
-  function result(sec, ok, pts, why) {
-    combo = ok ? combo + 1 : 0; score[ok ? 'ok' : 'no']++;
-    if (ok) { gain(pts); tone(combo > 2 ? [523, 659, 784, 1047] : [523, 784]); party($('.qz', sec)); navigator.vibrate?.(18); }
+  function result(sec, ok, pts, why, clean = ok) {
+    const run = sec.item.run; sec.answered = true;
+    combo = ok ? combo + 1 : 0; if (!run) score[ok ? 'ok' : 'no']++;
+    const next = run ? step(sec, ok) : clean ? '' : drill(sec); // '', 'more' ή 'done'
+    if (ok) { gain(pts); tone(combo > 2 || next === 'done' ? [523, 659, 784, 1047] : [523, 784]); party($('.qz', sec), next === 'done' ? 40 : 26); navigator.vibrate?.(18); }
     else tone([220, 185]);
-    const f = $('.fb', sec);
+    const f = $('.fb', sec), left = run ? NEED - run.ok : NEED;
+    const cheer = next === 'done' ? 'Τώρα το ’μαθες!' : CHEER[Math.random() * CHEER.length | 0];
+    const todo = next !== 'more' ? '' : run && ok ? (left === 1 ? 'Άλλη μία!' : `Άλλες ${left}!`)
+      : run ? `Πάμε άλλες ${NEED}, για να σου μείνει.` : `${ok ? 'Σου ξέφυγε ένα. ' : ''}Λύσε ${NEED} παρόμοιες για να συνεχίσει η ροή.`;
     f.className = 'fb on ' + (ok ? 'ok' : 'no');
-    f.innerHTML = `<strong>${ok ? CHEER[Math.random() * CHEER.length | 0] + ` +${pts}` + (combo > 2 ? ` · ${combo} στη σειρά!` : '') : 'Όχι ακριβώς'}</strong><p>${esc(why)}</p><button class="rb nxt">Συνέχεια ${ic('down')}</button>`;
+    f.innerHTML = `<strong>${ok ? cheer + ` +${pts}` + (combo > 2 && next !== 'done' ? ` · ${combo} στη σειρά!` : '') : 'Όχι ακριβώς'}</strong>${run && drillTip(sec.item) ? '' : `<p>${esc(why)}</p>`}${todo ? `<p class="todo">${todo}</p>` : ''}<button class="rb nxt">${next === 'more' ? 'Επόμενη' : 'Συνέχεια'} ${ic('down')}</button>`;
     $('.nxt', f).onclick = () => nextPost(sec);
     $('.nxt', f).focus({ preventScroll: true });
+    requestAnimationFrame(() => f.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })); // σε μικρή οθόνη το κουμπί να φαίνεται
   }
 
-  const retry = (sec, q) => insertAfter(sec, 3, { type: 'quiz', q, again: true }); // ξαναέρχεται λίγο πιο κάτω
+  const retry = (sec, q) => insertAfter(sec, 3, { type: 'quiz', q, again: true }); // όπου δεν υπάρχει εξάσκηση, ξαναέρχεται λίγο πιο κάτω
+
+  /* ---------- εξάσκηση μετά από λάθος ----------
+     Κάθε λάθος φέρνει 3 παρόμοιες. Λάθος μέσα στην εξάσκηση φέρνει άλλες 3. Ώσπου να λυθούν 3, η ροή σταματά εκεί. */
+  const NEED = 3;
+  const posts = () => $$('#feed > .post');
+
+  // Από τη «μηχανή του χρόνου»: τα ίδια γεγονότα ανά δύο
+  const eventPairs = evs => evs.flatMap((a, i) => evs.slice(i + 1).map(b => {
+    const [x, y] = [a, b].sort((m, n) => m[0] - n[0]);
+    return { q: 'Ποιο έγινε πρώτο;', answer: x[1], wrong: [y[1]], why: `${x[1]}: ${Math.floor(x[0])}. ${y[1]}: ${Math.floor(y[0])}.` };
+  }));
+
+  function drill(sec) {
+    const it = sec.item, pool = it.type === 'order' ? eventPairs(it.events) : IL.drillsFor(it.q);
+    if (pool.length < NEED) return '';
+    serve(sec, { pool, used: new Set(), q: it.q, color: sec.dataset.c, ok: 0, round: 0 });
+    return 'more';
+  }
+  // Πρώτα όσες δεν έχει δει, μετά ξανά οι παλιές, ποτέ αμέσως η ίδια
+  function serve(sec, run) {
+    const last = sec.item.run && sec.item.q;
+    const fresh = shuffle(run.pool.filter(q => !run.used.has(q))), old = shuffle(run.pool.filter(q => run.used.has(q) && q !== last));
+    clearRun(run, sec); run.ok = 0; run.round++;
+    sec.after(...[...fresh, ...old].slice(0, NEED).map((q, i) => { run.used.add(q); return section({ type: 'quiz', q, run, n: i + 1, round: run.round }); }));
+    lock();
+  }
+  // Βγάζει από τη ροή όσες του γύρου έμειναν αναπάντητες κάτω από την κάρτα
+  function clearRun(run, sec) { posts().forEach(s => { if (s.item.run === run && !s.answered && sec.compareDocumentPosition(s) & 4) s.remove(); }); }
+  function step(sec, ok) {
+    const run = sec.item.run;
+    if (run.done) return '';
+    if (!ok) { serve(sec, run); return 'more'; }
+    if (++run.ok < NEED) return 'more';
+    run.done = true; clearRun(run, sec); lock();
+    if (run.q) st.answer(run.q, true); // η αρχική ερώτηση μετράει πια για σωστή
+    return 'done';
+  }
+  function lock() {
+    let open = null, shut = false;
+    posts().forEach(s => { const r = s.item.run; if (open && r !== open) shut = true; s.hidden = shut; if (r && !r.done) open = r; });
+  }
+  const drillTag = it => `${it.round > 1 ? 'Πάμε ξανά' : 'Εξάσκηση'} · ${it.n} από ${NEED}`;
+  const drillTip = it => it.run && it.round > 1 && it.q.tip ? `<p class="hint">Θυμήσου: ${esc(it.q.tip)}</p>` : '';
 
   function exercise(sec, item) {
     const q = item.q, x = IL.exercises[q.k];
     sec.dataset.c = IL.by('chapters', q.chapterId).color;
-    sec.innerHTML = `<div class="qz ex x-${q.k}"><p class="tag">${item.again ? 'Δεύτερη ευκαιρία' : x.tag}</p><h2>${x.title ? x.title(q) : esc(q.q)}</h2><div class="box"></div><div class="fb" aria-live="polite"></div></div>`;
-    x.draw($('.box', sec), q, ok => {
-      st.answer(q, ok);
-      result(sec, ok, x.pts || (item.again ? 5 : combo >= 2 ? 15 : 10), q.why || 'Διάβασέ το δυνατά σε κάποιον. Θα ακούσεις πράγματα που δεν βλέπεις.');
-      if (!ok && !item.again) retry(sec, q);
-      const f = $('.fb', sec); requestAnimationFrame(() => f.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }));
+    sec.innerHTML = `<div class="qz ex x-${q.k}"><p class="tag">${item.run ? drillTag(item) : item.again ? 'Δεύτερη ευκαιρία' : x.tag}</p><h2>${x.title ? x.title(q) : esc(q.q)}</h2>${drillTip(item)}<div class="box"></div><div class="fb" aria-live="polite"></div></div>`;
+    x.draw($('.box', sec), q, (ok, clean = ok) => {
+      if (!item.run) st.answer(q, ok);
+      result(sec, ok, x.pts || (item.again || item.run ? 5 : combo >= 2 ? 15 : 10), q.why || 'Διάβασέ το δυνατά σε κάποιον. Θα ακούσεις πράγματα που δεν βλέπεις.', clean);
+      if (!ok && !item.again && !item.run && !IL.drillGroup(q)) retry(sec, q);
     });
   }
 
   function quiz(sec, item) {
     if (item.q.k) return exercise(sec, item);
-    const q = item.q, ch = IL.by('chapters', q.chapterId);
+    const q = item.q, ch = IL.by('chapters', q.chapterId) || {};
     const opts = q.tf ? [{ t: 'Αλήθεια', ok: q.answer === true }, { t: 'Μύθος', ok: q.answer === false }]
       : shuffle([{ t: q.answer, ok: true }, ...q.wrong.map(t => ({ t }))]);
-    sec.dataset.c = ch.color;
-    sec.innerHTML = `<div class="qz ${q.tf ? 'tf' : ''}"><p class="tag">${item.again ? 'Δεύτερη ευκαιρία' : q.tf ? 'Αλήθεια ή μύθος;' : esc(ch.short)}</p><h2>${esc(q.q)}</h2>
+    sec.dataset.c = ch.color || item.run.color;
+    sec.innerHTML = `<div class="qz ${q.tf ? 'tf' : ''} ${q.q.length > 75 ? 'long' : ''}"><p class="tag">${item.run ? drillTag(item) : item.again ? 'Δεύτερη ευκαιρία' : q.tf ? 'Αλήθεια ή μύθος;' : esc(ch.short)}</p><h2>${esc(q.q)}</h2>${drillTip(item)}
       <div class="opts">${opts.map((o, i) => `<button data-i="${i}"><span>${esc(o.t)}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`;
     const bs = $$('.opts button', sec);
     bs.forEach((b, i) => b.onclick = () => {
       const ok = !!opts[i].ok;
       bs.forEach((x, j) => { x.disabled = true; if (opts[j].ok) { x.classList.add('ok'); x.insertAdjacentHTML('beforeend', ic('check')); } });
       if (!ok) { b.classList.add('no'); b.insertAdjacentHTML('beforeend', ic('x')); }
-      st.answer(q, ok);
-      result(sec, ok, item.again ? 5 : combo >= 2 ? 15 : 10, q.why);
-      if (!ok && !item.again) retry(sec, q);
+      if (!item.run) st.answer(q, ok);
+      result(sec, ok, item.again || item.run ? 5 : combo >= 2 ? 15 : 10, q.why);
+      if (!ok && !item.again && !item.run && !IL.drillGroup(q)) retry(sec, q);
     });
   }
 
@@ -316,7 +364,7 @@
     let ref = sec; while (k-- && ref.nextElementSibling && ref.nextElementSibling.item.type !== 'end') ref = ref.nextElementSibling;
     ref.after(section(item));
   }
-  function nextPost(sec) { const n = sec.nextElementSibling; if (n) $('#feed').scrollTo({ top: n.offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
+  function nextPost(sec) { let n = sec.nextElementSibling; if (sec.item.run && (!n || n.hidden)) n = posts().find(s => s.item.run === sec.item.run && !s.answered); if (n) $('#feed').scrollTo({ top: n.offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
 
   function startFeed(items) {
     const feed = $('#feed'), chs = chosen();
@@ -418,7 +466,7 @@
     if (view !== 'feed' || $('#info').open || e.target.closest('input,textarea')) return;
     const sec = $('.post.live'); if (!sec) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (sec.key) { e.preventDefault(); sec.key(e.key === 'ArrowRight' ? 1 : -1); } }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = e.key === 'ArrowDown' ? sec.nextElementSibling : sec.previousElementSibling; if (n) $('#feed').scrollTo({ top: n.offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = e.key === 'ArrowDown' ? sec.nextElementSibling : sec.previousElementSibling; if (n && !n.hidden) $('#feed').scrollTo({ top: n.offsetTop, behavior: calm ? 'auto' : 'smooth' }); }
   });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (view !== 'feed') return; const live = $('.post.live'); $$('.post').forEach(s => s.redraw?.()); if (live) $('#feed').scrollTop = live.offsetTop; }, 200); });
   go(Object.keys(st.s.seen).length ? 'feed' : 'learn');

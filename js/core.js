@@ -4,6 +4,7 @@ window.IL = {
   images: {},
   info: {},
   scenes: {},
+  drills: {},
 
   esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
   md: s => IL.esc(s).replace(/\*([^*]+)\*/g, '<mark>$1</mark>'), // *έμφαση*
@@ -35,6 +36,25 @@ window.IL = {
       }
     }
     this._pending = [];
+  },
+  // Εξάσκηση μετά από λάθος: IL.drill(βιβλίο, { κεφάλαιο: ομάδες }). Η μορφή εξηγείται στο README.md.
+  drill(bookId, byChapter) { this.drills[bookId] = { ...this.drills[bookId], ...byChapter }; },
+  // Η ομάδα με τις παρόμοιες ασκήσεις μιας ερώτησης, ή undefined
+  drillGroup(q) {
+    const ch = this.by('chapters', q.chapterId), n = +q.id.split('/q')[1];
+    return ((this.drills[ch.bookId] || {})[ch.n] || []).map((g, i) => Array.isArray(g) ? { f: [i], i: g } : g).find(g => g.f.includes(n));
+  },
+  drillsFor(q) {
+    const g = this.drillGroup(q); if (!g) return [];
+    const base = { chapterId: q.chapterId, why: g.tip || q.why, tip: g.tip };
+    const list = g.i.map(x => {
+      if (g.k === 'build') return { ...base, k: 'build', q: g.q, a: x };
+      if (g.k === 'bug') return { ...base, k: 'bug', q: x[0], bad: x[1], fix: x[2] };
+      if (typeof x[1] === 'boolean') return { ...base, q: x[0], tf: true, answer: x[1], wrong: [] };
+      const [a, ...o] = g.o ? [g.o[x[1]], ...g.o.filter((_, i) => i !== x[1])] : x.slice(1);
+      return x[0].includes('_') ? { ...base, k: 'gap', q: x[0], a, o } : { ...base, q: g.q ? g.q.replace('%', x[0]) : x[0], answer: a, wrong: o };
+    });
+    return g.tip ? list : [...list, q]; // στις παραλλαγές ξαναπαίζει και η ίδια η ερώτηση
   },
   by(list, id) { return this.catalog[list].find(x => x.id === id); },
   subjectsOf(gradeId) { return this.catalog.subjects.filter(s => s.gradeId === gradeId); },
