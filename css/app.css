@@ -57,7 +57,7 @@ nav button[aria-current=page] .ic{stroke-width:2.8}
 .cover{justify-content:flex-end;background:var(--c)}
 .cover .mapbox{position:absolute;inset:0}
 .ct{position:relative;padding:70px 20px 22px;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 88%,transparent) 30%,var(--c))}
-.cover.pic{background:color-mix(in srgb,var(--d) 45%,#07080c)}.cover.pic .ct{color:#fff;padding-top:80px;background:linear-gradient(transparent,#0009 45%,transparent);text-shadow:0 1px 10px #000b}
+.cover.pic{background:color-mix(in srgb,var(--d) 45%,#07080c)}.cover.pic h2{font-size:clamp(34px,min(12cqw,8.2cqh),60px)}.cover.pic .ct{color:#fff;padding-top:80px;background:linear-gradient(transparent,#0009 45%,transparent);text-shadow:0 1px 10px #000b}
 .sl .tag{font-weight:700;font-size:15px;margin-bottom:8px}
 .ph{overflow:hidden;background:var(--d)}.ph.full{position:absolute;inset:0 0 30%;background:none;mask-image:linear-gradient(#000 70%,transparent);-webkit-mask-image:linear-gradient(#000 70%,transparent)}.ph.top{flex:1 1 0;min-height:30%}.ph.top+.tx{flex:0 1 auto;min-height:46%}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
