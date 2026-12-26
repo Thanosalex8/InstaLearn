@@ -8,13 +8,25 @@ const c = IL.catalog, dup = l => l.filter((x, i) => l.indexOf(x) !== i);
 for (const k of ['grades', 'subjects', 'books', 'units', 'chapters']) if (dup(c[k].map(x => x.id)).length) bad.push('διπλό id στο ' + k);
 for (const b of c.books) if (!IL.by('subjects', b.subjectId)) bad.push(b.id + ': άγνωστο μάθημα');
 for (const u of c.units) if (!IL.by('books', u.bookId)) bad.push(u.id + ': άγνωστο βιβλίο');
+// Μήνυμα λάθους ή undefined
+function exercise(q) {
+  if (q.k !== 'write' && !q.why) return 'λείπει η εξήγηση';
+  if (q.k === 'gap') return q.q.split('_').length !== 2 ? 'θέλει ένα κενό' : new Set([q.a, ...q.o]).size !== q.o.length + 1 ? 'διπλή επιλογή' : undefined;
+  if (q.k === 'bug') return q.fix === undefined ? 'λείπει το fix' : q.q.split(' ').filter(w => IL.bare(w) === q.bad).length !== 1 ? 'το λάθος δεν βρίσκεται μία φορά' : undefined;
+  if (q.k === 'build') return q.a.length < 3 || new Set(q.a).size !== q.a.length ? 'λίγα ή ίδια κομμάτια' : undefined;
+  if (q.k === 'sort') return q.i.length < 5 || !q.i.every(x => q.b[x[1]]) || !q.b.every((_, i) => q.i.some(x => x[1] === i)) ? 'λάθος ομάδες' : undefined;
+  if (q.k === 'pair') return [0, 1].some(s => new Set(q.p.map(x => x[s])).size !== q.p.length) ? 'διπλό ζευγάρι' : undefined;
+  if (q.k === 'write') return q.c.length < 3 || !q.m ? 'λείπει έλεγχος ή παράδειγμα' : undefined;
+  return 'άγνωστο είδος';
+}
 for (const h of c.chapters) {
   const e = m => bad.push(h.id + ': ' + m);
   for (const k of ['title', 'short', 'when', 'where', 'hook']) if (!h[k]) e('λείπει ' + k);
   if (h.keys.length !== 3) e('θέλει 3 keys');
-  if (!h.slides.some(s => s[0] === 'm')) e('θέλει τουλάχιστον έναν χάρτη');
-  for (const s of h.slides) { if (!'tnm'.includes(s[0]) || !s[1] || !s[2]) e('λάθος κάρτα ' + s[1]); if (s[0] === 'm' && !s[3]?.p) e('χάρτης χωρίς σημεία: ' + s[1]); }
-  for (const q of h.quiz) if (!q.why || (!q.tf && new Set([q.answer, ...q.wrong]).size !== 3)) e('λάθος ερώτηση: ' + q.q);
+  if (!h.art && !h.slides.some(s => s[0] === 'm')) e('θέλει χάρτη ή art για το εξώφυλλο');
+  if (h.quiz.length > 10) e('πάνω από 10 ερωτήσεις'); // το store δέχεται ένα ψηφίο
+  for (const s of h.slides) { if (!'tnmrcs'.includes(s[0]) || !s[1] || !s[2]) e('λάθος κάρτα ' + s[1]); if (s[0] === 'm' && !s[3]?.p) e('χάρτης χωρίς σημεία: ' + s[1]); if ('rs'.includes(s[0]) && !s[2].every(x => x.length === 2)) e('λάθος γραμμή: ' + s[1]); if (s[0] === 'c' && !s[3]) e('λείπει το μετά: ' + s[1]); }
+  for (const q of h.quiz) if (q.k) { const m = exercise(q); if (m) e(`${q.k}: ${m}: ${q.q}`); } else if (!q.why || (!q.tf && new Set([q.answer, ...q.wrong]).size !== 3)) e('λάθος ερώτηση: ' + q.q);
   for (const i in h.images) { const f = h.images[i]; if (!fs.existsSync(path.join(root, f.src))) e('λείπει ' + f.src); if (!f.alt || !f.credit || !f.page) e('εικόνα χωρίς στοιχεία: ' + f.src); }
 }
 console.log(`${c.grades.length} τάξεις, ${c.subjects.length} μαθήματα, ${c.books.length} βιβλία, ${c.units.length} ενότητες, ${c.chapters.length} κεφάλαια`);

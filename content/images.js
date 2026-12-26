@@ -159,5 +159,28 @@ IL.images = {
       0: {"src": "assets/img/40-0.jpg", "alt": "Ορκωμοσία βουλευτών στη Βουλή, 2009", "credit": "ΠΑΣΟΚ (Flickr), CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Hellenic_Parliament-MPs_swearing_in.png"},
       5: {"src": "assets/img/40-5.jpg", "alt": "Αρχαίο αθηναϊκό τετράδραχμο. Η κουκουβάγια του πέρασε στο ευρώ", "credit": "yuichi, CC0", "page": "https://commons.wikimedia.org/wiki/File:Athens_owl_coin.jpg"}
     }
+  },
+  'st-glossa-palio': {
+    1: { 0: {"src": "assets/img/g1-0.jpg", "alt": "Το τρενάκι του Πηλίου σε πέτρινη γέφυρα", "credit": "K. Krallis, SV1XV, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:20081101-Pelion-Railway.jpg", "pos": "62% 50%"} },
+    4: { 0: {"src": "assets/img/g4-0.jpg", "alt": "Αυλόπορτα στη Σαντορίνη", "credit": "Tatiana Matlina, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Door_on_Santorini_by_TM_arka.jpg", "pos": "50% 60%"} },
+    5: { 0: {"src": "assets/img/g5-0.jpg", "alt": "Αναφιώτικα, στους πρόποδες της Ακρόπολης", "credit": "Palickap, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Athens,_Anafiotika_11.JPG", "pos": "60% 50%"} },
+    7: { 0: {"src": "assets/img/35-0.jpg", "alt": "Έλληνες στρατιώτες στο αλβανικό μέτωπο, 1940", "credit": "Fertitler, CC0", "page": "https://commons.wikimedia.org/wiki/File:Greek_soldiers_EYP_Hotchkiss_(Modified_Hotchkiss).jpg"} },
+    8: { 0: {"src": "assets/img/g8-0.jpg", "alt": "Χωριάτικη σαλάτα", "credit": "Jpatokal, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Greece_Food_Horiatiki.JPG", "pos": "30% 50%"} },
+    10: { 0: {"src": "assets/img/g10-0.jpg", "alt": "Μεγάπτερη φάλαινα στην Αλάσκα", "credit": "Forest Service Alaska Region, USDA, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_Breach_Tongass_HEH_17_(52502994650).jpg", "pos": "38% 50%"} },
+    11: { 0: {"src": "assets/img/38-5.jpg", "alt": "Η πύλη του Πολυτεχνείου, 2011", "credit": "Apaleutos25, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Gate_of_the_National_Technical_University_of_Athens.JPG"} },
+    12: { 0: {"src": "assets/img/g12-0.jpg", "alt": "Καραβάνι με καμήλες στη Σαχάρα", "credit": "Asfour hamza, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Camel_caravan_going_through_sand_in_the_Sahara_Desert.jpg", "pos": "45% 50%"} },
+    13: { 0: {"src": "assets/img/g13-0.jpg", "alt": "Σκιές από καραβάνι στη Σαχάρα", "credit": "Jadelui, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Blue_man_in_Sahara.jpg", "pos": "30% 60%"} },
+    14: { 0: {"src": "assets/img/g14-0.jpg", "alt": "Μάζεμα ελιών", "credit": "Ferdaousrez, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Olive_harvesting.jpg", "pos": "45% 50%"} },
+    16: { 0: {"src": "assets/img/9-2.jpg", "alt": "Πύργοι στη Βάθεια της Μάνης", "credit": "Wladyslaw, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Vathia_Mani_Greece_3.jpg"} },
+    17: { 0: {"src": "assets/img/g17-0.jpg", "alt": "Κεραυνοί μέσα στη νύχτα", "credit": "C. Clark, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Lightning_NOAA.jpg", "pos": "25% 50%"} },
+    18: { 0: {"src": "assets/img/g18-0.jpg", "alt": "Χριστουγεννιάτικο δέντρο σε πλατεία", "credit": "Elvenjewel777, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Christmas_tree_city_lights.jpg", "pos": "50% 40%"} },
+    19: { 0: {"src": "assets/img/g19-0.jpg", "alt": "Κουρδιστά ρομπότ από τσίγκο", "credit": "D J Shin, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Ha_Ha_Toy_%E2%80%93_Tin_Wind_Up_%E2%80%93_Planet_Robot_%E2%80%93_More_and_More!.jpg", "pos": "78% 40%"} },
+    24: { 0: {"src": "assets/img/g24-0.jpg", "alt": "Παιδική συναυλία. Έργο του Γεωργίου Ιακωβίδη", "credit": "Γεώργιος Ιακωβίδης, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Children%27s_Concert_by_George_Iakovidis.jpg", "pos": "62% 50%"} },
+    26: { 0: {"src": "assets/img/19-0.jpg", "alt": "Η Έξοδος του Μεσολογγίου. Έργο του Θεόδωρου Βρυζάκη, 1853", "credit": "Θεόδωρος Βρυζάκης · φωτ. Tilemahos Efthimiadis, CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:%22The_Exodus_from_Missolonghi%22_(1853)_-_Theodoros_Vryzakis.jpg"} },
+    27: { 0: {"src": "assets/img/g27-0.jpg", "alt": "Ψαράς ετοιμάζει τα δίχτυα του", "credit": "Imadeddinebelmokhtar, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:An_old_fisherman_preparing_his_net.jpg", "pos": "90% 50%"} },
+    29: { 0: {"src": "assets/img/g29-0.jpg", "alt": "Πασχαλινό τραπέζι με τσουρέκι και κόκκινα αυγά", "credit": "ΙΣΧΣΝΙΚΑ-888, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Traditional_Greek_Orthodox_Paschal_(Easter)_foods.jpg", "pos": "75% 10%"} },
+    30: { 0: {"src": "assets/img/g30-0.jpg", "alt": "Ο Τσάρλι Τσάπλιν και ο Τζάκι Κούγκαν στην ταινία «Το Χαμίνι», 1921", "credit": "άγνωστος φωτογράφος, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Chaplin_The_Kid_edit.jpg", "pos": "50% 30%"} },
+    31: { 0: {"src": "assets/img/g31-0.jpg", "alt": "Το αρχαίο θέατρο της Επιδαύρου", "credit": "Olecorre, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Theatre_of_Epidaurus_OLC.jpg", "pos": "70% 50%"} },
+    32: { 0: {"src": "assets/img/g32-0.jpg", "alt": "Οι Καρυάτιδες στο Μουσείο Ακρόπολης", "credit": "Yair-haklai, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Caryatids_of_Erechtheum_in_the_Acropolis_Museum_(Athens).jpg", "pos": "18% 50%"} }
   }
 };
