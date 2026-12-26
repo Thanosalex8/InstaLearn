@@ -2,8 +2,7 @@
 {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const { esc, md, shuffle } = IL;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const st = IL.store;
 
@@ -52,11 +51,28 @@
 
   function photo(im, cls) { return `<div class="ph ${cls}"><img src="${esc(im.src)}" alt="${esc(im.alt)}" decoding="async" style="object-position:${esc(im.pos || '50% 30%')}"></div>`; }
 
+  // Εξώφυλλο χωρίς εικόνα: χάρτης αν υπάρχει, αλλιώς μεγάλες λέξεις
+  function artHTML(ch) {
+    if (!ch.art) return '<div class="mapbox" data-quiet></div>';
+    const w = ch.art.split(' ').slice(0, 2);
+    return `<div class="art" aria-hidden="true">${w.map((x, i) => `<b style="--n:${Math.max(5, x.length)};--i:${i}">${esc(x)}</b>`).join('')}</div>`;
+  }
+
+  // Κάρτες γλώσσας: πίνακας (r), πριν και μετά (c), ανάλυση πρότασης (s)
+  function langHTML(s, tone) {
+    const note = t => t ? `<p>${md(t)}</p>` : '';
+    const body = s[0] === 'r' ? `<dl class="rows">${s[2].map(([a, b]) => `<div><dt>${md(a)}</dt><dd>${md(b)}</dd></div>`).join('')}</dl>${note(s[3])}`
+      : s[0] === 'c' ? `<div class="ba"><p>${md(s[2])}</p>${ic('down')}<p>${md(s[3])}</p></div>${note(s[4])}`
+      : `<div class="parse">${s[2].map(([a, b]) => `<span><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}</span>`).join('')}</div>${note(s[3])}`;
+    return `<div class="sl text lang ${tone}"><div class="tx"><h3>${esc(s[1])}</h3>${body}</div></div>`;
+  }
+
   function slideHTML(ch, s, i) {
     const im = ch.images[i], tone = i % 2 ? 'deep' : 'flat', cap = im ? `<small class="cap">${esc(im.alt)}</small>` : '';
-    if (s[0] === 'cover') return `<div class="sl cover ${im ? 'pic' : ''}">${im ? photo(im, 'full') : '<div class="mapbox" data-quiet></div>'}
+    if (s[0] === 'cover') return `<div class="sl cover ${im ? 'pic' : ''}">${im ? photo(im, 'full') : artHTML(ch)}
       <div class="ct"><p class="tag">${esc(ch.when)}</p><h2>${esc(ch.hook)}</h2>${im ? `<small class="cap">${esc(im.alt)}</small>` : ''}</div></div>`;
     if (s[0] === 'keys') return `<div class="sl keys paper"><h3>Κράτα αυτά τα 3</h3><ol>${ch.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ol><p class="go">Κάνε scroll κάτω για να δεις αν τα θυμάσαι ${ic('down')}</p></div>`;
+    if ('rcs'.includes(s[0])) return langHTML(s, tone);
     const txt = `<div class="tx"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>${cap}</div>`;
     if (s[0] === 'm') return `<div class="sl half mapsl">${'<div class="mapbox"></div>'}${txt}</div>`;
     if (im) return `<div class="sl half ${tone}">${photo(im, 'top')}${s[0] === 'n' ? `<div class="tx"><h3 class="mid">${esc(s[1])}</h3><p>${esc(s[2])}</p>${cap}</div>` : txt}</div>`;
@@ -135,7 +151,22 @@
     $('.nxt', f).focus({ preventScroll: true });
   }
 
+  const retry = (sec, q) => insertAfter(sec, 3, { type: 'quiz', q, again: true }); // ξαναέρχεται λίγο πιο κάτω
+
+  function exercise(sec, item) {
+    const q = item.q, x = IL.exercises[q.k];
+    sec.dataset.c = IL.by('chapters', q.chapterId).color;
+    sec.innerHTML = `<div class="qz ex x-${q.k}"><p class="tag">${item.again ? 'Δεύτερη ευκαιρία' : x.tag}</p><h2>${x.title ? x.title(q) : esc(q.q)}</h2><div class="box"></div><div class="fb" aria-live="polite"></div></div>`;
+    x.draw($('.box', sec), q, ok => {
+      st.answer(q, ok);
+      result(sec, ok, x.pts || (item.again ? 5 : combo >= 2 ? 15 : 10), q.why || 'Διάβασέ το δυνατά σε κάποιον. Θα ακούσεις πράγματα που δεν βλέπεις.');
+      if (!ok && !item.again) retry(sec, q);
+      const f = $('.fb', sec); requestAnimationFrame(() => f.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }));
+    });
+  }
+
   function quiz(sec, item) {
+    if (item.q.k) return exercise(sec, item);
     const q = item.q, ch = IL.by('chapters', q.chapterId);
     const opts = q.tf ? [{ t: 'Αλήθεια', ok: q.answer === true }, { t: 'Μύθος', ok: q.answer === false }]
       : shuffle([{ t: q.answer, ok: true }, ...q.wrong.map(t => ({ t }))]);
@@ -149,7 +180,7 @@
       if (!ok) { b.classList.add('no'); b.insertAdjacentHTML('beforeend', ic('x')); }
       st.answer(q, ok);
       result(sec, ok, item.again ? 5 : combo >= 2 ? 15 : 10, q.why);
-      if (!ok && !item.again) insertAfter(sec, 3, { type: 'quiz', q, again: true }); // ξαναέρχεται λίγο πιο κάτω
+      if (!ok && !item.again) retry(sec, q);
     });
   }
 
@@ -209,10 +240,10 @@
     } else {
       const later = []; // μία ερώτηση κάθε κεφαλαίου έρχεται μετά το επόμενο, για να δουλέψει η μνήμη
       chs.forEach((ch, i) => {
-        const [a, b, t] = ch.quiz;
+        const [a, b, ...rest] = ch.quiz;
         out.push({ type: 'car', ch }, { type: 'quiz', q: a });
         if (later.length) out.push({ type: 'quiz', q: later.shift() });
-        out.push({ type: 'quiz', q: t }); later.push(b); evs.push(...ch.events);
+        rest.forEach(q => out.push({ type: 'quiz', q })); later.push(b); evs.push(...ch.events);
         if (i % 2 === 1) orderItem(ch.color);
       });
       later.forEach(q => out.push({ type: 'quiz', q }));
@@ -250,7 +281,7 @@
   }
 
   /* ---------- μαθήματα ---------- */
-  let gradeId = 'st', path = 'book'; // 'grade' = λίστα μαθημάτων, 'book' = κεφάλαια
+  let gradeId = 'st', path = 'grade'; // 'grade' = λίστα μαθημάτων, 'book' = κεφάλαια
   function learnView() {
     const v = $('#learn'), c = IL.catalog;
     const tabs = `<div class="grades" role="tablist" aria-label="Τάξη">${c.grades.map(g => `<button role="tab" data-g="${g.id}" aria-selected="${g.id === gradeId}">${g.short}</button>`).join('')}</div>`;
@@ -258,14 +289,14 @@
       const g = IL.by('grades', gradeId), subs = IL.subjectsOf(gradeId);
       const has = s => IL.booksOf(s.id).some(b => IL.unitsOf(b.id).length);
       subs.sort((a, b) => has(b) - has(a));
-      v.innerHTML = `${tabs}<h1>${g.name}</h1><p class="lead">${subs.some(has) ? 'Ξεκινάμε με την Ιστορία. Τα άλλα μαθήματα ετοιμάζονται.' : 'Τα μαθήματα αυτής της τάξης ετοιμάζονται.'}</p>
-        <div class="subs">${subs.map(s => `<button data-s="${s.id}" ${has(s) ? '' : 'disabled'}><strong>${esc(s.name)}</strong><span>${has(s) ? esc(s.about) : s.about ? esc(s.about) + ' · σύντομα' : 'Σύντομα'}</span></button>`).join('')}</div>`;
-      $$('[data-s]', v).forEach(b => b.onclick = () => { path = 'book'; st.s.bookId = IL.booksOf(b.dataset.s)[0].id; st.save(); learnView(); $('#learn').scrollTop = 0; });
+      v.innerHTML = `${tabs}<h1>${g.name}</h1><p class="lead">${subs.some(has) ? 'Διάλεξε μάθημα. Τα υπόλοιπα ετοιμάζονται.' : 'Τα μαθήματα αυτής της τάξης ετοιμάζονται.'}</p>
+        <div class="subs">${subs.map(s => `<button data-s="${s.id}" data-c="${s.color}" ${has(s) ? '' : 'disabled'}><strong>${esc(s.name)}</strong><span>${has(s) ? esc(s.about) : s.about ? esc(s.about) + ' · σύντομα' : 'Σύντομα'}</span></button>`).join('')}</div>`;
+      $$('[data-s]', v).forEach(b => b.onclick = () => { path = 'book'; st.s.bookId = IL.booksOf(b.dataset.s)[0].id; first(); st.save(); learnView(); $('#learn').scrollTop = 0; });
     } else {
       const book = IL.by('books', st.s.bookId), sub = IL.by('subjects', book.subjectId), sel = new Set(st.s.sel[book.id] || []);
       v.innerHTML = `<button class="crumb">${ic('prev')} ${IL.by('grades', sub.gradeId).name}</button><h1>${esc(sub.name)}</h1><p class="lead">Τσέκαρε τα κεφάλαια που θέλεις να δεις.</p>
         <div class="books">${IL.booksOf(sub.id).map(b => `<button data-b="${b.id}" ${IL.unitsOf(b.id).length ? '' : 'disabled'} aria-pressed="${b.id === book.id}"><strong>${esc(b.name)}</strong><span>${esc(b.note)}</span></button>`).join('')}</div>
-        ${IL.unitsOf(book.id).map(u => { const cs = IL.chaptersOf(u.id); return `<section class="unit" data-c="${u.color}"><label class="uh"><input type="checkbox" data-u="${u.id}"><span class="bx">${ic('check')}</span><span><small>Ενότητα ${u.n} · ${cs.length} κεφάλαια</small><strong>${esc(u.title)}</strong></span></label>
+        ${IL.unitsOf(book.id).map(u => { const cs = IL.chaptersOf(u.id); return `<section class="unit" data-c="${u.color}"><label class="uh"><input type="checkbox" data-u="${u.id}"><span class="bx">${ic('check')}</span><span><small>Ενότητα ${u.n} · ${cs.length} ${cs.length === 1 ? 'κεφάλαιο' : 'κεφάλαια'}</small><strong>${esc(u.title)}</strong></span></label>
           ${cs.map(ch => { const p = Math.round(st.progress(ch) * 100); return `<label class="ch"><input type="checkbox" value="${ch.id}" ${sel.has(ch.id) ? 'checked' : ''}><span class="bx">${ic('check')}</span><span class="nm"><strong>${ch.n}. ${esc(ch.short)}</strong><small>${esc(ch.title === ch.short ? ch.when : ch.title)}</small></span><span class="pr" style="--p:${p}" aria-label="Πρόοδος ${p}%">${p === 100 ? ic('check') : p ? p + '%' : ''}</span></label>`; }).join('')}</section>`; }).join('')}
         <div class="start"><div class="seg" role="group" aria-label="Τρόπος"><button data-m="learn">Μαθαίνω</button><button data-m="review">Επανάληψη</button></div><button class="rb nxt" id="goBtn"></button></div>`;
       const sync = () => {
@@ -293,14 +324,19 @@
   }
 
   /* ---------- εγώ ---------- */
-  const LEVELS = [[0, 'Περίεργος νους'], [100, 'Εξερευνητής'], [300, 'Χαρτογράφος'], [700, 'Χρονικογράφος'], [1300, 'Αρχειοφύλακας'], [2200, 'Ιστορικός'], [3500, 'Θρύλος της Ιστορίας']];
+  const STEPS = [0, 100, 300, 700, 1300, 2200, 3500];
+  const TITLES = {
+    istoria: ['Περίεργος νους', 'Εξερευνητής', 'Χαρτογράφος', 'Χρονικογράφος', 'Αρχειοφύλακας', 'Ιστορικός', 'Θρύλος της Ιστορίας'],
+    glossa: ['Περίεργος νους', 'Κυνηγός λέξεων', 'Λύτης γρίφων', 'Παραμυθάς', 'Δημοσιογράφος', 'Συγγραφέας', 'Θρύλος των λέξεων']
+  };
   function meView() {
+    const LEVELS = TITLES[IL.by('subjects', IL.by('books', st.s.bookId).subjectId).typeId].map((t, i) => [STEPS[i], t]);
     const v = $('#me'), s = st.s, li = LEVELS.findLastIndex(l => s.points >= l[0]), nx = LEVELS[li + 1], w = st.week(), mx = Math.max(30, ...w.map(d => d.points));
-    const chs = IL.chaptersOf(s.bookId), pct = nx ? (s.points - LEVELS[li][0]) / (nx[0] - LEVELS[li][0]) * 100 : 100, credits = Object.values(IL.images).flatMap(b => Object.values(b)).flatMap(o => Object.values(o));
+    const chs = IL.chaptersOf(s.bookId), pct = nx ? (s.points - LEVELS[li][0]) / (nx[0] - LEVELS[li][0]) * 100 : 100, credits = [...new Map(Object.values(IL.images).flatMap(b => Object.values(b)).flatMap(o => Object.values(o)).map(c => [c.src, c])).values()];
     v.innerHTML = `<div class="hero"><p>Επίπεδο ${li + 1}</p><h1>${LEVELS[li][1]}</h1><div class="lv"><i style="width:${pct}%"></i></div><p>${nx ? `${nx[0] - s.points} πόντοι για «${nx[1]}»` : 'Έφτασες στην κορυφή!'}</p></div>
       <div class="sum"><div><b>${s.points}</b>πόντοι</div><div><b>${st.streak()}</b>${st.streak() === 1 ? 'μέρα' : 'μέρες'} σερί</div><div><b>${chs.filter(c => st.seenAll(c)).length}/${chs.length}</b>κεφάλαια</div></div>
       <h2>Η εβδομάδα σου</h2><div class="week">${w.map(d => `<div class="${d.today ? 'td' : ''}"><span>${d.points || ''}</span><i style="height:${d.points / mx * 100}%"></i><b>${d.label}</b></div>`).join('')}</div>
-      <h2>Πόσα ξέρεις</h2><div class="ub">${IL.unitsOf(s.bookId).map(u => { const cs = IL.chaptersOf(u.id), p = Math.round(cs.reduce((a, c) => a + st.progress(c), 0) / cs.length * 100); return `<div data-c="${u.color}"><span>${esc(u.short)}</span><b>${p}%</b><div><i style="width:${p}%"></i></div></div>`; }).join('')}</div>
+      <h2>Πόσα ξέρεις: ${esc(IL.by('subjects', IL.by('books', s.bookId).subjectId).name)}</h2><div class="ub">${IL.unitsOf(s.bookId).map(u => { const cs = IL.chaptersOf(u.id), p = Math.round(cs.reduce((a, c) => a + st.progress(c), 0) / cs.length * 100); return `<div data-c="${u.color}"><span>${esc(u.short)}</span><b>${p}%</b><div><i style="width:${p}%"></i></div></div>`; }).join('')}</div>
       <h2>Ρυθμίσεις</h2><label class="sw"><span>Ήχοι στις ερωτήσεις</span><input type="checkbox" id="snd" ${s.sound ? 'checked' : ''}></label>
       <details><summary>Μεταφορά προόδου σε άλλη συσκευή</summary><p>Η πρόοδος μένει μόνο σε αυτή τη συσκευή. Αντίγραψε τον κωδικό και επικόλλησέ τον στην άλλη.</p><button class="rb ghost" id="cp">Αντιγραφή κωδικού</button><textarea id="code" rows="3" placeholder="Επικόλλησε εδώ τον κωδικό" aria-label="Κωδικός προόδου"></textarea><button class="rb ghost" id="im">Φόρτωση κωδικού</button><p>Η φόρτωση αντικαθιστά την πρόοδο που υπάρχει εδώ.</p></details>
       <details><summary>Διαγραφή προόδου</summary><p>Σβήνονται πόντοι, σερί και αποθηκευμένα. Δεν γυρίζει πίσω.</p><button class="rb danger" id="rs">Διαγραφή όλων</button></details>

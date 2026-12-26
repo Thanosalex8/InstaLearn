@@ -13,9 +13,9 @@ IL.catalog = {
 
   // Τύποι μαθημάτων: σε ποιες τάξεις διδάσκεται το καθένα.
   subjectTypes: [
-    { id: 'istoria', name: 'Ιστορία', grades: ['g', 'd', 'e', 'st'],
+    { id: 'istoria', name: 'Ιστορία', color: 'sea', grades: ['g', 'd', 'e', 'st'],
       about: { g: 'Μυθολογία και πρώτοι πολιτισμοί', d: 'Στα αρχαία χρόνια', e: 'Στα βυζαντινά χρόνια', st: 'Στα νεότερα και σύγχρονα χρόνια' } },
-    { id: 'glossa', name: 'Γλώσσα', grades: ['a', 'b', 'g', 'd', 'e', 'st'] },
+    { id: 'glossa', name: 'Γλώσσα', color: 'crimson', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Γραμματική, λεξιλόγιο και γράψιμο' } },
     { id: 'mathimatika', name: 'Μαθηματικά', grades: ['a', 'b', 'g', 'd', 'e', 'st'] },
     { id: 'meleti', name: 'Μελέτη Περιβάλλοντος', grades: ['a', 'b', 'g', 'd'] },
     { id: 'fysika', name: 'Φυσικά', grades: ['e', 'st'] },
@@ -35,7 +35,9 @@ IL.catalog = {
   // Βιβλία: ένα μάθημα μπορεί να έχει πολλές εκδόσεις δίπλα δίπλα.
   books: [
     { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
-    { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' }
+    { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' },
+    { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
+    { id: 'st-glossa-neo', subjectId: 'st-glossa', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' }
   ],
   units: [],     // γεμίζουν από τα αρχεία περιεχομένου
   chapters: []
