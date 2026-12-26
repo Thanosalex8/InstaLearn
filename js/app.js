@@ -9,6 +9,8 @@
   const P = {
     feed: '<path d="M4 5h16v10H4zM4 19h16"/>', learn: '<path d="M4 5.5C7 4 10 4 12 6c2-2 5-2 8-.5V19c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5zM12 6v13.5"/>',
     save: '<path d="M6 4h12v16l-6-4.5L6 20z"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
     heart: '<path d="M12 20S4 15 4 9.200C4 6.5 6 5 8 5c1.700 0 3.2 1 4 2.5C12.800 6 14.300 5 16 5c2 0 4 1.5 4 4.200C20 15 12 20 12 20z"/>',
     next: '<path d="M9 5l7 7-7 7"/>', prev: '<path d="M15 5l-7 7 7 7"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     flame: '<path d="M12 3c1 4 5 5.5 5 10.5A5 5 0 0 1 12 21a5 5 0 0 1-5-5.5c0-2.5 1.5-3.5 2-5.5 1.5.8 2 2 2.2 3C12.5 10.5 12.5 6.5 12 3z"/>',
@@ -49,7 +51,8 @@
   const slidesOf = ch => [['cover'], ...ch.slides, ['keys']];
   const coverMap = ch => (ch.slides.find(s => s[0] === 'm') || [])[3];
 
-  function photo(im, cls) { return `<div class="ph ${cls}"><img src="${esc(im.src)}" alt="${esc(im.alt)}" decoding="async" style="object-position:${esc(im.pos || '50% 30%')}"></div>`; }
+  const infoOf = im => im && IL.info[im.src.replace(/^.*\/|\.jpg$/g, '')];
+  function photo(im, cls) { return `<div class="ph ${cls}">${infoOf(im) ? `<button class="more">${ic('info')}Μάθε για την εικόνα</button>` : ''}<img src="${esc(im.src)}" alt="${esc(im.alt)}" decoding="async" style="object-position:${esc(im.pos || '50% 30%')}"></div>`; }
 
   // Εξώφυλλο χωρίς εικόνα: χάρτης αν υπάρχει, αλλιώς μεγάλες λέξεις
   function artHTML(ch) {
@@ -124,7 +127,7 @@
     };
     const go = i => { if (i < 0) return; if (i >= n) return nextPost(sec); car.scrollTo({ left: cells[i].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); };
     car.addEventListener('scroll', () => show(Math.round(car.scrollLeft / car.clientWidth)), { passive: true });
-    car.addEventListener('click', e => { const r = car.getBoundingClientRect(); go(cur + (e.clientX - r.left < r.width * .3 ? -1 : 1)); });
+    car.addEventListener('click', e => { if (e.target.closest('.ph') && infoOf(ch.images[cur])) return openInfo(ch, ch.images[cur]); const r = car.getBoundingClientRect(); go(cur + (e.clientX - r.left < r.width * .3 ? -1 : 1)); });
     $('.prev', sec).onclick = () => go(cur - 1);
     $('.nxt', sec).onclick = () => go(cur + 1);
     $('.like', sec).onclick = e => { if (st.toggle('liked', ch.id)) party(e.currentTarget, 10); paint(); };
@@ -136,6 +139,34 @@
     if (start) car.scrollLeft = cells[start].offsetLeft;
     show(start);
   }
+
+  /* ---------- η ιστορία μιας εικόνας ---------- */
+  function openInfo(ch, im) {
+    const d = $('#info'), [title, ...rest] = infoOf(im), look = rest.pop();
+    d.dataset.c = ch.color;
+    d.innerHTML = `<button class="x" aria-label="Κλείσιμο">${ic('close')}</button>
+      <div class="scr" tabindex="-1"><button class="pic" aria-label="Μεγέθυνση εικόνας"><img src="${esc(im.src)}" alt="${esc(im.alt)}"></button>
+      <p class="tip">Πάτα την εικόνα για να τη δεις από κοντά</p>
+      <article><p class="tag">${esc(ch.short)}</p><h2>${esc(title)}</h2>
+      ${rest.map(([h, p]) => `<section><h3>${esc(h)}</h3><p>${esc(p)}</p></section>`).join('')}
+      <div class="look"><p class="tag">Σειρά σου</p><h3>${esc(look.q)}</h3><button class="rb ans">Δες την απάντηση</button><p hidden>${esc(look.a)}</p></div>
+      <p class="src">${esc(im.alt)}. <a href="${esc(im.page)}" target="_blank" rel="noopener">${esc(im.credit)}</a></p>
+      <button class="rb back">Πίσω στο κεφάλαιο</button></article></div>`;
+    const pic = $('.pic', d);
+    pic.onclick = e => {
+      const r = pic.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (pic.classList.toggle('zoom')) pic.scrollTo((pic.scrollWidth - pic.clientWidth) * x, (pic.scrollHeight - pic.clientHeight) * y);
+      $('.tip', d).textContent = pic.classList.contains('zoom') ? 'Σύρε για να ψάξεις. Πάτα ξανά για να μικρύνει' : 'Πάτα την εικόνα για να τη δεις από κοντά';
+    };
+    $('.ans', d).onclick = e => { e.currentTarget.nextElementSibling.hidden = false; e.currentTarget.remove(); $('.scr', d).focus({ preventScroll: true }); };
+    $('.x', d).onclick = $('.back', d).onclick = () => history.back();
+    history.pushState({ info: 1 }, ''); // το «πίσω» του κινητού κλείνει το παράθυρο
+    d.showModal();
+    $('.scr', d).focus({ preventScroll: true });
+  }
+  $('#info').addEventListener('cancel', e => { e.preventDefault(); history.back(); });
+  $('#info').addEventListener('click', e => { if (e.target.id === 'info') history.back(); });
+  addEventListener('popstate', () => { if ($('#info').open) $('#info').close(); });
 
   /* ---------- ερωτήσεις ---------- */
   let combo = 0;
@@ -365,7 +396,7 @@
   IL.build(); st.load(); first(); stats();
   $$('nav button').forEach(b => { b.insertAdjacentHTML('afterbegin', ic(b.dataset.i)); b.onclick = () => go(b.dataset.v); });
   document.addEventListener('keydown', e => {
-    if (view !== 'feed' || e.target.closest('input,textarea')) return;
+    if (view !== 'feed' || $('#info').open || e.target.closest('input,textarea')) return;
     const sec = $('.post.live'); if (!sec) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (sec.key) { e.preventDefault(); sec.key(e.key === 'ArrowRight' ? 1 : -1); } }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = e.key === 'ArrowDown' ? sec.nextElementSibling : sec.previousElementSibling; if (n) $('#feed').scrollTo({ top: n.offsetTop, behavior: calm ? 'auto' : 'smooth' }); }

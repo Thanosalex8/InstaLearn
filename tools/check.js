@@ -19,6 +19,9 @@ function exercise(q) {
   if (q.k === 'write') return q.c.length < 3 || !q.m ? 'λείπει έλεγχος ή παράδειγμα' : undefined;
   return 'άγνωστο είδος';
 }
+const srcs = new Set(Object.values(IL.images).flatMap(b => Object.values(b)).flatMap(o => Object.values(o)).map(f => path.basename(f.src, '.jpg')));
+for (const k of srcs) if (!IL.info[k]) bad.push(k + ': λείπει το κείμενο της εικόνας');
+for (const [k, v] of Object.entries(IL.info)) if (!srcs.has(k) || v.length !== 5 || !v.slice(1, 4).every(x => x.length === 2) || !v[4].q || !v[4].a) bad.push(k + ': λάθος κείμενο εικόνας');
 for (const h of c.chapters) {
   const e = m => bad.push(h.id + ': ' + m);
   for (const k of ['title', 'short', 'when', 'where', 'hook']) if (!h[k]) e('λείπει ' + k);
