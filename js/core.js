@@ -2,6 +2,7 @@
 window.IL = {
   _pending: [],
   images: {},
+  info: {},
 
   esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
   md: s => IL.esc(s).replace(/\*([^*]+)\*/g, '<mark>$1</mark>'), // *έμφαση*
