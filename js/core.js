@@ -3,11 +3,16 @@ window.IL = {
   _pending: [],
   images: {},
   info: {},
+  scenes: {},
 
   esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
   md: s => IL.esc(s).replace(/\*([^*]+)\*/g, '<mark>$1</mark>'), // *έμφαση*
   bare: w => w.replace(/^[«(]+|[».,;!:)]+$/g, ''), // λέξη χωρίς τη στίξη γύρω της
   shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; },
+
+  // Κινούμενη ιστορία ενός κεφαλαίου: { title, dur, beats: [[δευτερόλεπτο, κείμενο]], draw(K, t) }. Τα εργαλεία K είναι στο js/reel.js.
+  scene(bookId, n, sc) { (this.scenes[bookId] ||= {})[n] = sc; },
+  sceneOf(ch) { return (this.scenes[ch.bookId] || {})[ch.n]; },
 
   // Τα αρχεία περιεχομένου καλούν IL.unit(βιβλίο, ενότητα).
   unit(bookId, unit) { this._pending.push([bookId, unit]); },
