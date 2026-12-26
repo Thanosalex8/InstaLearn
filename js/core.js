@@ -1,0 +1,32 @@
+/* Πυρήνας: εγγραφή περιεχομένου και ερωτήματα στο δέντρο. Φορτώνεται πρώτο. */
+window.IL = {
+  _pending: [],
+  images: {},
+
+  // Τα αρχεία περιεχομένου καλούν IL.unit(βιβλίο, ενότητα).
+  unit(bookId, unit) { this._pending.push([bookId, unit]); },
+
+  // Μετατρέπει ό,τι δηλώθηκε σε ξεχωριστές οντότητες με δείκτες στον γονέα.
+  build() {
+    const c = this.catalog;
+    c.subjects = c.grades.flatMap(g => c.subjectTypes.filter(t => t.grades.includes(g.id)).map(t => ({
+      id: g.id + '-' + t.id, gradeId: g.id, typeId: t.id, name: t.name, about: (t.about || {})[g.id] || ''
+    })));
+    for (const [bookId, u] of this._pending) {
+      const unitId = bookId + '/' + u.id;
+      c.units.push({ id: unitId, bookId, n: u.n, title: u.title, short: u.short, color: u.color });
+      for (const ch of u.chapters) {
+        const id = bookId + '/k' + ch.n;
+        c.chapters.push({ ...ch, id, unitId, bookId, color: u.color, images: (this.images[bookId] || {})[ch.n] || {},
+          quiz: ch.quiz.map((q, i) => ({ id: id + '/q' + i, chapterId: id, q: q[0],
+            tf: typeof q[1] === 'boolean', answer: q[1], wrong: typeof q[1] === 'boolean' ? [] : [q[2], q[3]], why: q[q.length - 1] })) });
+      }
+    }
+    this._pending = [];
+  },
+  by(list, id) { return this.catalog[list].find(x => x.id === id); },
+  subjectsOf(gradeId) { return this.catalog.subjects.filter(s => s.gradeId === gradeId); },
+  booksOf(subjectId) { return this.catalog.books.filter(b => b.subjectId === subjectId); },
+  unitsOf(bookId) { return this.catalog.units.filter(u => u.bookId === bookId); },
+  chaptersOf(parentId) { return this.catalog.chapters.filter(c => c.unitId === parentId || c.bookId === parentId); }
+};

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InstaLearn</title>
+<meta name="claude:search" content="InstaLearn: εφαρμογή μάθησης για το δημοτικό σε μορφή ροής. Το παιδί διαλέγει κεφάλαια Ιστορίας ΣΤ’ τάξης, κάνει scroll σε καρουζέλ με εικόνες και χάρτες, απαντά σε κουίζ και μαζεύει πόντους και σερί ημερών.">
+<meta name="description" content="Η Ιστορία της ΣΤ’ Δημοτικού σε κάρτες, χάρτες και κουίζ.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14151c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top"><span class="logo">InstaLearn</span><span id="hStreak" class="pill" role="img"></span><span id="hPoints" class="pill" role="img"></span></header>
+<main>
+  <div id="feed" hidden></div>
+  <div id="learn" class="page" hidden></div>
+  <div id="saved" class="page" hidden></div>
+  <div id="me" class="page" hidden></div>
+</main>
+<nav aria-label="Κύρια πλοήγηση">
+  <button data-v="feed" data-i="feed">Ροή</button>
+  <button data-v="learn" data-i="learn">Μαθήματα</button>
+  <button data-v="saved" data-i="save">Αποθηκευμένα</button>
+  <button data-v="me" data-i="me">Εγώ</button>
+</nav>
+<div id="toast" role="status"></div>
+<noscript>Η εφαρμογή χρειάζεται JavaScript.</noscript>
+<script src="js/core.js"></script>
+<script src="content/land.js"></script>
+<script src="content/catalog.js"></script>
+<script src="content/images.js"></script>
+<script src="content/st-istoria-1.js"></script>
+<script src="content/st-istoria-2.js"></script>
+<script src="content/st-istoria-3.js"></script>
+<script src="js/store.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
