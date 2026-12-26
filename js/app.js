@@ -10,6 +10,7 @@
     feed: '<path d="M4 5h16v10H4zM4 19h16"/>', learn: '<path d="M4 5.5C7 4 10 4 12 6c2-2 5-2 8-.5V19c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5zM12 6v13.5"/>',
     save: '<path d="M6 4h12v16l-6-4.5L6 20z"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/>',
+    play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>', again: '<path d="M5 12a7 7 0 1 0 2.2-5.1M7.5 3v4.2h4.2"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     heart: '<path d="M12 20S4 15 4 9.200C4 6.5 6 5 8 5c1.700 0 3.2 1 4 2.5C12.800 6 14.300 5 16 5c2 0 4 1.5 4 4.200C20 15 12 20 12 20z"/>',
     next: '<path d="M9 5l7 7-7 7"/>', prev: '<path d="M15 5l-7 7 7 7"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -168,6 +169,20 @@
   $('#info').addEventListener('click', e => { if (e.target.id === 'info') history.back(); });
   addEventListener('popstate', () => { if ($('#info').open) $('#info').close(); });
 
+  /* ---------- κινούμενη ιστορία ---------- */
+  function reel(sec, ch) {
+    sec.dataset.c = ch.color;
+    sec.innerHTML = `<div class="reel"></div><footer class="ph-f"><button class="rb re">${ic('again')} Ξανά</button><button class="rb nxt">Ερώτηση ${ic('down')}</button></footer>`;
+    const p = IL.player($('.reel', sec), IL.sceneOf(ch), { ic });
+    $('.re', sec).onclick = () => { p.pause(); p.seek(0); p.play(); };
+    $('.nxt', sec).onclick = () => nextPost(sec);
+    sec.live = () => { if (!calm) p.play(); };  // με μειωμένη κίνηση ξεκινά μόνο με πάτημα
+    sec.away = p.pause;
+    sec.redraw = p.size;
+    sec.player = p;
+  }
+  document.addEventListener('visibilitychange', () => { const s = $('.post.live'); if (document.hidden) s?.away?.(); });
+
   /* ---------- ερωτήσεις ---------- */
   let combo = 0;
   const CHEER = ['Σωστό!', 'Μπράβο!', 'Το ’χεις!', 'Τέλεια!', 'Ακριβώς!'];
@@ -320,7 +335,9 @@
       const later = []; // μία ερώτηση κάθε κεφαλαίου έρχεται μετά το επόμενο, για να δουλέψει η μνήμη
       chs.forEach((ch, i) => {
         const [a, b, ...rest] = ch.quiz;
-        out.push({ type: 'car', ch }, { type: 'quiz', q: a });
+        out.push({ type: 'car', ch });
+        if (IL.sceneOf(ch)) out.push({ type: 'reel', ch });
+        out.push({ type: 'quiz', q: a });
         if (later.length) out.push({ type: 'quiz', q: later.shift() });
         rest.forEach(q => out.push({ type: 'quiz', q })); later.push(b); evs.push(...ch.events);
         if (i % 2 === 1) orderItem(ch.color);
@@ -337,6 +354,7 @@
   function fill(s) {
     if (s.done) return; s.done = true; const it = s.item;
     if (it.type === 'car') carousel(s, it.ch, it.start || 0);
+    else if (it.type === 'reel') reel(s, it.ch);
     else if (it.type === 'quiz') quiz(s, it);
     else if (it.type === 'order') order(s, it);
     else if (it.type === 'flash') flash(s, it.ch);
@@ -353,7 +371,7 @@
     go('feed', true);
     score = { ok: 0, no: 0 }; combo = 0; io?.disconnect(); ioLive?.disconnect();
     io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && fill(e.target)), { root: feed, rootMargin: '120% 0px' });
-    ioLive = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) { fill(e.target); e.target.live?.(); } }), { root: feed, threshold: .7 });
+    ioLive = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) { fill(e.target); e.target.live?.(); } else e.target.away?.(); }), { root: feed, threshold: .7 });
     feed.innerHTML = ''; feed.scrollTop = 0;
     if (!items && !chs.length) { feed.innerHTML = '<section class="post empty"><div class="qz"><h2>Διάλεξε κεφάλαια για να γεμίσει η ροή σου</h2><button class="rb nxt">Πάμε στα κεφάλαια</button></div></section>'; $('.nxt', feed).onclick = () => go('learn'); return; }
     feed.append(...(items || queue(chs, st.s.mode)).map(section));
@@ -376,7 +394,7 @@
       v.innerHTML = `<button class="crumb">${ic('prev')} ${IL.by('grades', sub.gradeId).name}</button><h1>${esc(sub.name)}</h1><p class="lead">Τσέκαρε τα κεφάλαια που θέλεις να δεις.</p>
         <div class="books">${IL.booksOf(sub.id).map(b => `<button data-b="${b.id}" ${IL.unitsOf(b.id).length ? '' : 'disabled'} aria-pressed="${b.id === book.id}"><strong>${esc(b.name)}</strong><span>${esc(b.note)}</span></button>`).join('')}</div>
         ${IL.unitsOf(book.id).map(u => { const cs = IL.chaptersOf(u.id); return `<section class="unit" data-c="${u.color}"><label class="uh"><input type="checkbox" data-u="${u.id}"><span class="bx">${ic('check')}</span><span><small>Ενότητα ${u.n} · ${cs.length} ${cs.length === 1 ? 'κεφάλαιο' : 'κεφάλαια'}</small><strong>${esc(u.title)}</strong></span></label>
-          ${cs.map(ch => { const p = Math.round(st.progress(ch) * 100); return `<label class="ch"><input type="checkbox" value="${ch.id}" ${sel.has(ch.id) ? 'checked' : ''}><span class="bx">${ic('check')}</span><span class="nm"><strong>${ch.n}. ${esc(ch.short)}</strong><small>${esc(ch.title === ch.short ? ch.when : ch.title)}</small></span><span class="pr" style="--p:${p}" aria-label="Πρόοδος ${p}%">${p === 100 ? ic('check') : p ? p + '%' : ''}</span></label>`; }).join('')}</section>`; }).join('')}
+          ${cs.map(ch => { const p = Math.round(st.progress(ch) * 100); return `<label class="ch"><input type="checkbox" value="${ch.id}" ${sel.has(ch.id) ? 'checked' : ''}><span class="bx">${ic('check')}</span><span class="nm"><strong>${ch.n}. ${esc(ch.short)}${IL.sceneOf(ch) ? ic('play') + '<span class="vh">με κινούμενη ιστορία</span>' : ''}</strong><small>${esc(ch.title === ch.short ? ch.when : ch.title)}</small></span><span class="pr" style="--p:${p}" aria-label="Πρόοδος ${p}%">${p === 100 ? ic('check') : p ? p + '%' : ''}</span></label>`; }).join('')}</section>`; }).join('')}
         <div class="start"><div class="seg" role="group" aria-label="Τρόπος"><button data-m="learn">Μαθαίνω</button><button data-m="review">Επανάληψη</button></div><button class="rb nxt" id="goBtn"></button></div>`;
       const sync = () => {
         const on = $$('.ch input:checked', v).map(i => i.value); st.s.sel[book.id] = on; st.save();
@@ -399,7 +417,7 @@
     const v = $('#saved'), items = st.s.saved.map(k => { const [id, i] = k.split('#'); return { k, ch: IL.by('chapters', id), i: +i || 0 }; }).filter(x => x.ch).reverse();
     v.innerHTML = `<h1>Αποθηκευμένα</h1>${items.length ? `<div class="grid">${items.map(({ ch, i }, j) => { const im = ch.images[i], s = i ? ch.slides[i - 1] : null; return `<button data-j="${j}" data-c="${ch.color}">${im ? `<img src="${esc(im.src)}" alt="" loading="lazy">` : ''}<span>${esc(s ? s[1] : ch.short)}</span></button>`; }).join('')}</div>`
       : `<p class="lead">Πάτα το ${ic('save')} σε μια κάρτα για να τη βρίσκεις εδώ πριν από το διαγώνισμα.</p>`}`;
-    $$('[data-j]', v).forEach(b => b.onclick = () => { const x = items[b.dataset.j]; startFeed([{ type: 'car', ch: x.ch, start: x.i }, ...x.ch.quiz.map(q => ({ type: 'quiz', q })), { type: 'end' }]); });
+    $$('[data-j]', v).forEach(b => b.onclick = () => { const x = items[b.dataset.j]; startFeed([{ type: 'car', ch: x.ch, start: x.i }, ...(IL.sceneOf(x.ch) ? [{ type: 'reel', ch: x.ch }] : []), ...x.ch.quiz.map(q => ({ type: 'quiz', q })), { type: 'end' }]); });
   }
 
   /* ---------- εγώ ---------- */
@@ -429,6 +447,7 @@
   /* ---------- πλοήγηση ---------- */
   let view = '';
   function go(name, started) {
+    if (name !== 'feed') $('.post.live')?.away?.();
     view = name;
     $$('main > div').forEach(d => d.hidden = d.id !== name);
     $$('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v === name ? 'page' : 'false'));

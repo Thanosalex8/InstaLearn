@@ -32,6 +32,10 @@ for (const h of c.chapters) {
   for (const q of h.quiz) if (q.k) { const m = exercise(q); if (m) e(`${q.k}: ${m}: ${q.q}`); } else if (!q.why || (!q.tf && new Set([q.answer, ...q.wrong]).size !== 3)) e('λάθος ερώτηση: ' + q.q);
   for (const i in h.images) { const f = h.images[i]; if (!fs.existsSync(path.join(root, f.src))) e('λείπει ' + f.src); if (!f.alt || !f.credit || !f.page) e('εικόνα χωρίς στοιχεία: ' + f.src); }
 }
+for (const [book, set] of Object.entries(IL.scenes)) for (const [n, s] of Object.entries(set)) {
+  if (!IL.by('chapters', book + '/k' + n)) bad.push(`σκηνή ${book} ${n}: δεν υπάρχει κεφάλαιο`);
+  if (!s.title || typeof s.draw !== 'function' || s.beats[0][0] !== 0 || !s.beats.every((b, i) => b[1] && b[0] < (s.beats[i + 1] || [s.dur])[0])) bad.push(`σκηνή ${book} ${n}: λάθος στοιχεία`);
+}
 // Εξάσκηση μετά από λάθος: όπου υπάρχει για ένα βιβλίο, καλύπτει όλες τις ερωτήσεις του εκτός από το write
 let drills = 0;
 for (const h of c.chapters.filter(h => IL.drills[h.bookId])) {
