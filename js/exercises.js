@@ -1,4 +1,4 @@
-/* Ασκήσεις με τα δάχτυλα. Κάθε είδος ζωγραφίζει μέσα στο box και καλεί done(σωστό;) μία φορά.
+/* Ασκήσεις με τα δάχτυλα. Κάθε είδος ζωγραφίζει μέσα στο box και καλεί done(σωστό;, χωρίς κανένα λάθος;) μία φορά.
    Η μορφή των δεδομένων για κάθε είδος εξηγείται στο README.md. */
 {
   const { esc, md, shuffle } = IL;
@@ -85,7 +85,7 @@
         const end = () => {
           const miss = got.filter(x => !x).length;
           box.innerHTML = `<ul class="sorted">${items.map((it, i) => `<li class="${got[i] ? 'ok' : 'no'}"><span>${esc(it[0]).replace('|', ' | ')}</span><b>${esc(q.b[it[1]])}</b></li>`).join('')}</ul>`;
-          done(miss <= 1);
+          done(miss <= 1, !miss);
         };
         paint();
       }
@@ -103,7 +103,7 @@
           const x = a, y = b; a = b = null; x.classList.remove('sel'); y.classList.remove('sel');
           if (q.p[x.dataset.l][1] === q.p[y.dataset.r][1]) {
             for (const z of [x, y]) { z.disabled = true; z.classList.add('ok'); }
-            if (!--left) done(miss <= 1);
+            if (!--left) done(miss <= 1, !miss);
           } else { miss++; for (const z of [x, y]) { z.classList.add('no'); setTimeout(() => z.classList.remove('no'), 600); } }
         };
         all(box, 'button').forEach(x => x.onclick = () => pick('l' in x.dataset ? 'l' : 'r', x));

@@ -134,6 +134,7 @@ mark{background:none;color:inherit}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.sum div{font-size:14px;line-height:1.25}.sum b{display:block;font:900 44px/1 var(--poster)}
 .end .rb{width:100%;margin-top:10px}.end .rb.ghost{background:#0000;box-shadow:inset 0 0 0 2px currentColor}
 .empty .qz{background:var(--soft);color:var(--ink);gap:20px}.empty .rb.nxt{background:var(--ink);color:var(--bg)}
+.fb p.todo{font-weight:700;margin:-6px 0 14px}.fb strong{display:block;margin-bottom:6px}.fb strong+p.todo,.fb strong+.rb{margin-top:8px}.qz.long h2{font-size:clamp(28px,8.4cqw,42px);line-height:1.05}
 /* ασκήσεις γλώσσας */
 .qz.ex{background:var(--d);color:#fff}.ex .tag{color:var(--ond)}.qz.ex h2{font-size:clamp(28px,8.6cqw,42px);line-height:1.08}
 .qz.x-gap{background:var(--c);color:var(--on)}.x-gap .tag{color:inherit}
