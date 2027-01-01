@@ -2,6 +2,7 @@
 window.IL = {
   _pending: [],
   images: {},
+  figures: {},
   info: {},
   scenes: {},
   drills: {},
@@ -30,7 +31,7 @@ window.IL = {
       if (!c.units.some(x => x.id === unitId)) c.units.push({ id: unitId, bookId, n: u.n, title: u.title, short: u.short, color: u.color });
       for (const ch of u.chapters) {
         const id = bookId + '/k' + ch.n;
-        c.chapters.push({ ...ch, id, unitId, bookId, color: u.color, images: (this.images[bookId] || {})[ch.n] || {},
+        c.chapters.push({ ...ch, id, unitId, bookId, color: u.color, images: (this.images[bookId] || {})[ch.n] || {}, figures: (this.figures[bookId] || {})[ch.n] || {},
           events: ch.events || [],
           quiz: ch.quiz.map((q, i) => q.k ? { ...q, id: id + '/q' + i, chapterId: id } : ({ id: id + '/q' + i, chapterId: id, q: q[0],
             tf: typeof q[1] === 'boolean', answer: q[1], wrong: typeof q[1] === 'boolean' ? [] : [q[2], q[3]], why: q[q.length - 1] })) });

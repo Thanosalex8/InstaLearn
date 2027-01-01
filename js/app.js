@@ -78,6 +78,8 @@
     if (s[0] === 'keys') return `<div class="sl keys paper"><h3>Κράτα αυτά τα 3</h3><ol>${ch.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ol><p class="go">Κάνε scroll κάτω για να δεις αν τα θυμάσαι ${ic('down')}</p></div>`;
     if ('rcs'.includes(s[0])) return langHTML(s, tone);
     const txt = `<div class="tx"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>${cap}</div>`;
+    const fig = ch.figures[i];
+    if (fig) return `<div class="sl half ${tone}"><div class="fig">${fig.svg}</div>${txt}</div>`;
     if (s[0] === 'm') return `<div class="sl half mapsl">${'<div class="mapbox"></div>'}${txt}</div>`;
     if (im) return `<div class="sl half ${tone}">${photo(im, 'top')}${s[0] === 'n' ? `<div class="tx"><h3 class="mid">${esc(s[1])}</h3><p>${esc(s[2])}</p>${cap}</div>` : txt}</div>`;
     if (s[0] === 'n') return `<div class="sl num ${tone}"><h3 class="big" style="--n:${s[1].length}">${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`;
