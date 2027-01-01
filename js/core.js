@@ -26,7 +26,8 @@ window.IL = {
     })));
     for (const [bookId, u] of this._pending) {
       const unitId = bookId + '/' + u.id;
-      c.units.push({ id: unitId, bookId, n: u.n, title: u.title, short: u.short, color: u.color });
+      // μια ενότητα μπορεί να μοιράζεται σε περισσότερα αρχεία
+      if (!c.units.some(x => x.id === unitId)) c.units.push({ id: unitId, bookId, n: u.n, title: u.title, short: u.short, color: u.color });
       for (const ch of u.chapters) {
         const id = bookId + '/k' + ch.n;
         c.chapters.push({ ...ch, id, unitId, bookId, color: u.color, images: (this.images[bookId] || {})[ch.n] || {},

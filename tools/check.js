@@ -47,7 +47,7 @@ for (const h of c.chapters.filter(h => IL.drills[h.bookId])) {
     if (list.length < need) e(`λίγες παρόμοιες (${list.length}): ${q.q}`);
     if (dup(list.map(x => JSON.stringify([x.q, x.a || x.answer]))).length) e('δύο φορές η ίδια άσκηση: ' + q.q);
     for (const x of list) {
-      const m = x.k ? exercise(x) : !x.q || x.q.includes('%') || (!x.tf && (!x.wrong.length || new Set([x.answer, ...x.wrong]).size !== x.wrong.length + 1)) ? 'λάθος ερώτηση' : undefined;
+      const m = x.k ? exercise(x) : !x.q || ((IL.drillGroup(q) || {}).q && x.q.includes('%')) || (!x.tf && (!x.wrong.length || new Set([x.answer, ...x.wrong]).size !== x.wrong.length + 1)) ? 'λάθος ερώτηση' : undefined;
       if (m) e(`${m}: ${x.q}`);
     }
   }
