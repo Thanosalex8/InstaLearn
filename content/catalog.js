@@ -16,7 +16,7 @@ IL.catalog = {
     { id: 'istoria', name: 'Ιστορία', color: 'sea', grades: ['g', 'd', 'e', 'st'],
       about: { g: 'Μυθολογία και πρώτοι πολιτισμοί', d: 'Στα αρχαία χρόνια', e: 'Στα βυζαντινά χρόνια', st: 'Στα νεότερα και σύγχρονα χρόνια' } },
     { id: 'glossa', name: 'Γλώσσα', color: 'crimson', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Γραμματική, λεξιλόγιο και γράψιμο' } },
-    { id: 'mathimatika', name: 'Μαθηματικά', grades: ['a', 'b', 'g', 'd', 'e', 'st'] },
+    { id: 'mathimatika', name: 'Μαθηματικά', color: 'pine', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Αριθμοί, αναλογίες και γεωμετρία' } },
     { id: 'meleti', name: 'Μελέτη Περιβάλλοντος', grades: ['a', 'b', 'g', 'd'] },
     { id: 'fysika', name: 'Φυσικά', grades: ['e', 'st'] },
     { id: 'geografia', name: 'Γεωγραφία', grades: ['e', 'st'] },
@@ -37,7 +37,9 @@ IL.catalog = {
     { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
     { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' },
     { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
-    { id: 'st-glossa-neo', subjectId: 'st-glossa', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' }
+    { id: 'st-glossa-neo', subjectId: 'st-glossa', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' },
+    { id: 'st-mathimatika-palio', subjectId: 'st-mathimatika', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
+    { id: 'st-mathimatika-neo', subjectId: 'st-mathimatika', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' }
   ],
   units: [],     // γεμίζουν από τα αρχεία περιεχομένου
   chapters: []
