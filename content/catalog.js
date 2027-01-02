@@ -15,7 +15,7 @@ IL.catalog = {
   subjectTypes: [
     { id: 'istoria', name: 'Ιστορία', color: 'sea', grades: ['g', 'd', 'e', 'st'],
       about: { g: 'Μυθολογία και πρώτοι πολιτισμοί', d: 'Στα αρχαία χρόνια', e: 'Στα βυζαντινά χρόνια', st: 'Στα νεότερα και σύγχρονα χρόνια' } },
-    { id: 'glossa', name: 'Γλώσσα', color: 'crimson', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Γραμματική, λεξιλόγιο και γράψιμο' } },
+    { id: 'glossa', name: 'Γλώσσα', color: 'crimson', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { a: 'Γράμματα, συλλαβές και λέξεις', b: 'Διάβασμα, λέξεις και προτάσεις', g: 'Γραμματική, λεξιλόγιο και γράψιμο', d: 'Γραμματική, λεξιλόγιο και γράψιμο', e: 'Γραμματική, λεξιλόγιο και γράψιμο', st: 'Γραμματική, λεξιλόγιο και γράψιμο' } },
     { id: 'mathimatika', name: 'Μαθηματικά', color: 'pine', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Αριθμοί, αναλογίες και γεωμετρία' } },
     { id: 'meleti', name: 'Μελέτη Περιβάλλοντος', grades: ['a', 'b', 'g', 'd'] },
     { id: 'fysika', name: 'Φυσικά', color: 'plum', grades: ['e', 'st'], about: { e: 'Ύλη, ενέργεια, θερμότητα, ρεύμα, φως και ήχος', st: 'Ενέργεια, φύση, σώμα και πειράματα' } },
@@ -35,6 +35,11 @@ IL.catalog = {
   // Βιβλία: ένα μάθημα μπορεί να έχει πολλές εκδόσεις δίπλα δίπλα.
   books: [
     { id: 'e-fysika-palio', subjectId: 'e-fysika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'e-glossa-palio', subjectId: 'e-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'd-glossa-palio', subjectId: 'd-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'g-glossa-palio', subjectId: 'g-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'b-glossa-palio', subjectId: 'b-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'a-glossa-palio', subjectId: 'a-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
     { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
