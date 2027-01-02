@@ -26,6 +26,9 @@
   const grid = (x, y, cols, rows, s, c = 'f') => [...Array(cols * rows)].map((_, i) => rect(x + (i % cols) * s, y + Math.floor(i / cols) * s, s, s, c)).join('');
   const svg = (alt, ...parts) => ({ alt, svg: `<svg viewBox="0 0 320 220" role="img" aria-label="${alt}">${parts.join('')}</svg>` });
 
+  // Τα ίδια εργαλεία για τα σχήματα των άλλων τάξεων (content/*-math-figures.js)
+  IL.draw = { path, poly, line, text, dot, circle, oval, square, rect, regular, angle, box, cylinder, pie, grid, svg };
+
   IL.figures['st-mathimatika-palio'] = {
     19: { 3: svg('Το 1/4 και το 3/12 δύο πίτσες με ίσο κομμάτι', pie(85, 100, 68, 4, 1), pie(235, 100, 68, 12, 3), text(85, 200, '1/4'), text(235, 200, '3/12')) },
     21: { 3: svg('Τα 2/3 και τα 8/12 μιας μπάρας έχουν ίδιο μήκος', grid(40, 45, 2, 1, 80, 'af'), rect(200, 45, 80, 80), grid(40, 140, 8, 1, 20, 'af'), grid(200, 140, 4, 1, 20), text(160, 30, '2/3'), text(160, 195, '8/12')) },
