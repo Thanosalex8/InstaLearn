@@ -24,7 +24,7 @@
     let cx = (x0 + x1) / 2, my = cy;
     const hw = w / 2 / s / k, hh = h / 2 / s;
     const inside = b => cx - hw >= b[0] && cx + hw <= b[2] && my - hh >= b[1] && my + hh <= b[3];
-    const lvl = inside(BOX.gr) ? 'gr' : inside(BOX.eu) ? 'eu' : 'wo';
+    const lvl = inside(BOX.gr) ? 'gr' : inside(BOX.eu) ? 'eu' : inside(BOX.wo) || !IL.land.gl ? 'wo' : 'gl';
     const X = lon => w / 2 + (lon - cx) * k * s, Y = lat => h / 2 - (lat - my) * s;
 
     let land = '';

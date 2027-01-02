@@ -19,7 +19,7 @@ IL.catalog = {
     { id: 'mathimatika', name: 'Μαθηματικά', color: 'pine', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Αριθμοί, αναλογίες και γεωμετρία' } },
     { id: 'meleti', name: 'Μελέτη Περιβάλλοντος', grades: ['a', 'b', 'g', 'd'] },
     { id: 'fysika', name: 'Φυσικά', color: 'plum', grades: ['e', 'st'], about: { st: 'Ενέργεια, φύση, σώμα και πειράματα' } },
-    { id: 'geografia', name: 'Γεωγραφία', grades: ['e', 'st'] },
+    { id: 'geografia', name: 'Γεωγραφία', color: 'teal', grades: ['e', 'st'], about: { st: 'Η Γη, η φύση, οι άνθρωποι και οι ήπειροι' } },
     { id: 'kpa', name: 'Κοινωνική και Πολιτική Αγωγή', grades: ['e', 'st'] },
     { id: 'thriskeftika', name: 'Θρησκευτικά / Ηθική', grades: ['a', 'b', 'g', 'd', 'e', 'st'] },
     { id: 'agglika', name: 'Αγγλικά', grades: ['a', 'b', 'g', 'd', 'e', 'st'] },
@@ -41,7 +41,9 @@ IL.catalog = {
     { id: 'st-mathimatika-palio', subjectId: 'st-mathimatika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-mathimatika-neo', subjectId: 'st-mathimatika', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
     { id: 'st-fysika-palio', subjectId: 'st-fysika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
-    { id: 'st-fysika-neo', subjectId: 'st-fysika', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' }
+    { id: 'st-fysika-neo', subjectId: 'st-fysika', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
+    { id: 'st-geografia-palio', subjectId: 'st-geografia', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'st-geografia-neo', subjectId: 'st-geografia', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' }
   ],
   units: [],     // γεμίζουν από τα αρχεία περιεχομένου
   chapters: []
