@@ -34,14 +34,14 @@ IL.catalog = {
 
   // Βιβλία: ένα μάθημα μπορεί να έχει πολλές εκδόσεις δίπλα δίπλα.
   books: [
-    { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
-    { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' },
-    { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
-    { id: 'st-glossa-neo', subjectId: 'st-glossa', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' },
-    { id: 'st-mathimatika-palio', subjectId: 'st-mathimatika', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
-    { id: 'st-mathimatika-neo', subjectId: 'st-mathimatika', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' },
-    { id: 'st-fysika-palio', subjectId: 'st-fysika', name: 'Παλιό βιβλίο', note: 'Αυτό που έχουν τα σχολεία το 2026-2027' },
-    { id: 'st-fysika-neo', subjectId: 'st-fysika', name: 'Νέο βιβλίο', note: 'Θα μπει όταν κυκλοφορήσει' }
+    { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
+    { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'st-glossa-neo', subjectId: 'st-glossa', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
+    { id: 'st-mathimatika-palio', subjectId: 'st-mathimatika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'st-mathimatika-neo', subjectId: 'st-mathimatika', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
+    { id: 'st-fysika-palio', subjectId: 'st-fysika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'st-fysika-neo', subjectId: 'st-fysika', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' }
   ],
   units: [],     // γεμίζουν από τα αρχεία περιεχομένου
   chapters: []

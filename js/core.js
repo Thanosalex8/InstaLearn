@@ -41,7 +41,7 @@ window.IL = {
     // Σειρά στο βιβλίο: το no φαίνεται στην οθόνη, το n μένει σταθερό γιατί πάνω του γράφεται η πρόοδος.
     const at = new Map(c.units.map((u, i) => [u.id, i])), count = {};
     c.chapters.sort((a, b) => at.get(a.unitId) - at.get(b.unitId));
-    for (const ch of c.chapters) ch.no = count[ch.bookId] = (count[ch.bookId] || 0) + 1;
+    for (const ch of c.chapters) { count[ch.bookId] = (count[ch.bookId] || 0) + 1; ch.no = ch.label || count[ch.bookId]; }
     this._pending = [];
   },
   // Εξάσκηση μετά από λάθος: IL.drill(βιβλίο, { κεφάλαιο: ομάδες }). Η μορφή εξηγείται στο README.md.

@@ -406,7 +406,7 @@
       };
       v.onchange = e => { const u = e.target.dataset.u; if (u) $$('.ch input', e.target.closest('.unit')).forEach(i => i.checked = e.target.checked); sync(); };
       $$('[data-m]', v).forEach(b => b.onclick = () => { st.s.mode = b.dataset.m; sync(); });
-      $$('[data-b]', v).forEach(b => b.onclick = () => { st.s.bookId = b.dataset.b; st.save(); learnView(); });
+      $$('[data-b]', v).forEach(b => b.onclick = () => { st.s.bookId = b.dataset.b; first(); st.save(); learnView(); });
       $('.crumb', v).onclick = () => { gradeId = sub.gradeId; path = 'grade'; learnView(); $('#learn').scrollTop = 0; };
       $('#goBtn', v).onclick = () => startFeed();
       sync();

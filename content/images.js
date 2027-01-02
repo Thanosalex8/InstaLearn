@@ -1,6 +1,6 @@
 /* Εικόνες ανά βιβλίο, κεφάλαιο και κάρτα (0 = εξώφυλλο). Μορφή και άδειες: README.md. */
 IL.images = {
-  'st-istoria-palio': {
+  'st-istoria-neo': {
     1: {
       0: {"src": "assets/img/1-0.jpg", "alt": "Ο Κολόμβος αποβιβάζεται στην Αμερική, όπως το φαντάστηκε ζωγράφος του 1847", "credit": "John Vanderlyn, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Landing_of_Columbus_(2).jpg"},
       2: {"src": "assets/img/1-2.jpg", "alt": "Λεονάρντο ντα Βίντσι, Μόνα Λίζα", "credit": "Leonardo da Vinci, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg", "pos": "50% 22%"},
@@ -84,8 +84,8 @@ IL.images = {
       2: {"src": "assets/img/21-2.jpg", "alt": "Ο Μπάιρον φτάνει στο Μεσολόγγι. Έργο του Θεόδωρου Βρυζάκη, 1861", "credit": "Θεόδωρος Βρυζάκης, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:%CE%92%CF%81%CF%85%CE%B6%CE%AC%CE%BA%CE%B7%CF%82,_%CE%98%CE%B5%CF%8C%CE%B4%CF%89%CF%81%CE%BF%CF%82_-_%CE%97_%CF%85%CF%80%CE%BF%CE%B4%CE%BF%CF%87%CE%AE_%CF%84%CE%BF%CF%85_%CE%9B%CF%8C%CF%81%CE%B4%CE%BF%CF%85_%CE%92%CF%8D%CF%81%CF%89%CE%BD%CE%B1_%CF%83%CF%84%CE%BF_%CE%9C%CE%B5%CF%83%CE%BF%CE%BB%CF%8C%CE%B3%CE%B3%CE%B9,_1861.jpg"}
     },
     22: {
-      0: {"src": "assets/img/22-0.jpg", "alt": "Η ναυμαχία στο Ναβαρίνο. Έργο του Αμπρουάζ Λουί Γκαρνερέ", "credit": "Ambroise Louis Garneray, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Naval_Battle_of_Navarino_by_Garneray1.jpg"},
-      4: {"src": "assets/img/22-4.jpg", "alt": "Το Ναβαρίνο όπως το ζωγράφισε ο Ιβάν Αϊβαζόφσκι, 1846", "credit": "Ivan Aivazovsky, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Navarino_(by_Ivan_Aivazovsky,_original_colors_version).jpg"}
+      0: {"src": "assets/img/22-0.jpg", "alt": "Η ναυμαχία στο Ναυαρίνο. Έργο του Αμπρουάζ Λουί Γκαρνερέ", "credit": "Ambroise Louis Garneray, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Naval_Battle_of_Navarino_by_Garneray1.jpg"},
+      4: {"src": "assets/img/22-4.jpg", "alt": "Το Ναυαρίνο όπως το ζωγράφισε ο Ιβάν Αϊβαζόφσκι, 1846", "credit": "Ivan Aivazovsky, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Navarino_(by_Ivan_Aivazovsky,_original_colors_version).jpg"}
     },
     23: {
       0: {"src": "assets/img/23-0.jpg", "alt": "Ο Ιωάννης Καποδίστριας. Έργο του Διονυσίου Τσόκου", "credit": "Διονύσιος Τσόκος, κοινό κτήμα", "page": "https://commons.wikimedia.org/wiki/File:Ioannis_Kapodistrias_(1776-1831).jpg", "pos": "50% 25%"},
