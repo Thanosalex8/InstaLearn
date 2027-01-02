@@ -17,7 +17,8 @@ IL.catalog = {
       about: { g: 'Μυθολογία και πρώτοι πολιτισμοί', d: 'Στα αρχαία χρόνια', e: 'Στα βυζαντινά χρόνια', st: 'Στα νεότερα και σύγχρονα χρόνια' } },
     { id: 'glossa', name: 'Γλώσσα', color: 'crimson', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Γραμματική, λεξιλόγιο και γράψιμο' } },
     { id: 'mathimatika', name: 'Μαθηματικά', color: 'pine', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Αριθμοί, αναλογίες και γεωμετρία' } },
-    { id: 'meleti', name: 'Μελέτη Περιβάλλοντος', grades: ['a', 'b', 'g', 'd'] },
+    { id: 'meleti', name: 'Μελέτη Περιβάλλοντος', color: 'sea', grades: ['a', 'b', 'g', 'd'],
+      about: { a: 'Εγώ, το σχολείο και ο κόσμος γύρω μου', b: 'Η γειτονιά, η φύση και οι άνθρωποι', g: 'Ο τόπος μας, η φύση και ο πολιτισμός', d: 'Η Ελλάδα, το περιβάλλον και η κοινωνία' } },
     { id: 'fysika', name: 'Φυσικά', color: 'plum', grades: ['e', 'st'], about: { st: 'Ενέργεια, φύση, σώμα και πειράματα' } },
     { id: 'geografia', name: 'Γεωγραφία', color: 'teal', grades: ['e', 'st'], about: { st: 'Η Γη, η φύση, οι άνθρωποι και οι ήπειροι' } },
     { id: 'kpa', name: 'Κοινωνική και Πολιτική Αγωγή', color: 'ochre', grades: ['e', 'st'], about: { st: 'Οικογένεια, δημοκρατία, Ευρώπη και δικαιώματα' } },
@@ -34,6 +35,10 @@ IL.catalog = {
 
   // Βιβλία: ένα μάθημα μπορεί να έχει πολλές εκδόσεις δίπλα δίπλα.
   books: [
+    { id: 'a-meleti-palio', subjectId: 'a-meleti', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'b-meleti-palio', subjectId: 'b-meleti', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'g-meleti-palio', subjectId: 'g-meleti', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'd-meleti-palio', subjectId: 'd-meleti', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
     { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
