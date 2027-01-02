@@ -21,7 +21,7 @@ IL.catalog = {
     { id: 'fysika', name: 'Φυσικά', color: 'plum', grades: ['e', 'st'], about: { st: 'Ενέργεια, φύση, σώμα και πειράματα' } },
     { id: 'geografia', name: 'Γεωγραφία', color: 'teal', grades: ['e', 'st'], about: { st: 'Η Γη, η φύση, οι άνθρωποι και οι ήπειροι' } },
     { id: 'kpa', name: 'Κοινωνική και Πολιτική Αγωγή', color: 'ochre', grades: ['e', 'st'], about: { st: 'Οικογένεια, δημοκρατία, Ευρώπη και δικαιώματα' } },
-    { id: 'thriskeftika', name: 'Θρησκευτικά / Ηθική', grades: ['a', 'b', 'g', 'd', 'e', 'st'] },
+    { id: 'thriskeftika', name: 'Θρησκευτικά / Ηθική', color: 'indigo', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Πρώτοι χριστιανοί, Αγία Γραφή, λατρεία και μνημεία' } },
     { id: 'agglika', name: 'Αγγλικά', color: 'saffron', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Γραμματική, λέξεις και μικρές ιστορίες' } },
     { id: 'glossa2', name: 'Δεύτερη ξένη γλώσσα', grades: ['e', 'st'], about: { e: 'Γαλλικά ή Γερμανικά', st: 'Γαλλικά ή Γερμανικά' } },
     { id: 'tpe', name: 'Πληροφορική (ΤΠΕ)', grades: ['a', 'b', 'g', 'd', 'e', 'st'] },
@@ -46,6 +46,8 @@ IL.catalog = {
     { id: 'st-geografia-neo', subjectId: 'st-geografia', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
     { id: 'st-kpa-palio', subjectId: 'st-kpa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-kpa-neo', subjectId: 'st-kpa', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
+    { id: 'st-thriskeftika-palio', subjectId: 'st-thriskeftika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'st-thriskeftika-neo', subjectId: 'st-thriskeftika', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
     { id: 'st-agglika-palio', subjectId: 'st-agglika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-agglika-neo', subjectId: 'st-agglika', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' }
   ],
