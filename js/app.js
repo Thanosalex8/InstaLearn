@@ -212,10 +212,12 @@
   const NEED = 3;
   const posts = () => $$('#feed > .post');
 
+  const yr = v => v < 0 ? Math.floor(-v) + ' π.Χ.' : Math.floor(v); // οι π.Χ. χρονιές γράφονται αρνητικές
+
   // Από τη «μηχανή του χρόνου»: τα ίδια γεγονότα ανά δύο
   const eventPairs = evs => evs.flatMap((a, i) => evs.slice(i + 1).map(b => {
     const [x, y] = [a, b].sort((m, n) => m[0] - n[0]);
-    return { q: 'Ποιο έγινε πρώτο;', answer: x[1], wrong: [y[1]], why: `${x[1]}: ${Math.floor(x[0])}. ${y[1]}: ${Math.floor(y[0])}.` };
+    return { q: 'Ποιο έγινε πρώτο;', answer: x[1], wrong: [y[1]], why: `${x[1]}: ${yr(x[0])}. ${y[1]}: ${yr(y[0])}.` };
   }));
 
   function drill(sec) {
@@ -293,8 +295,8 @@
       if (pick.length < mix.length) return;
       undo.hidden = true;
       const ok = pick.every((e, j) => e === right[j]);
-      bs.forEach((x, j) => { x.classList.add(pick.indexOf(mix[j]) === right.indexOf(mix[j]) ? 'ok' : 'no'); $('b', x).textContent = Math.floor(mix[j][0]); });
-      result(sec, ok, 20, 'Η σωστή σειρά: ' + right.map(e => e[1] + ' (' + Math.floor(e[0]) + ')').join(', ') + '.');
+      bs.forEach((x, j) => { x.classList.add(pick.indexOf(mix[j]) === right.indexOf(mix[j]) ? 'ok' : 'no'); $('b', x).textContent = yr(mix[j][0]); });
+      result(sec, ok, 20, 'Η σωστή σειρά: ' + right.map(e => e[1] + ' (' + yr(e[0]) + ')').join(', ') + '.');
     });
   }
 
