@@ -37,7 +37,9 @@
   /* Ερώτηση: { tip: ο κανόνας, gen: R => { q, a, w, why } ή { q, tf, why }, show: άσκηση με τα δάχτυλα (προαιρετικά) } */
   function unit(bookId, u) {
     const drills = {};
-    const chapters = u.chapters.map(ch => {
+    const chapters = u.chapters.map(chapter => {
+      // extra: συνταγές που προστέθηκαν στο τέλος, ώστε οι παλιές ερωτήσεις να μη μετακινηθούν
+      const { extra = [], ...ch } = { ...chapter, ask: [...chapter.ask, ...(chapter.extra || [])] };
       const seen = new Set(), key = x => x.q + '|' + x.a;
       const quiz = ch.ask.map((ask, i) => {
         if (ask.show) return { why: ask.tip, ...ask.show };
@@ -65,5 +67,8 @@
     IL.drill(bookId, drills);
   }
 
-  IL.math = { unit, fmt, gcd, lcm };
+  // Ερωτήσεις γνώσης από λίστα: [ερώτηση, σωστό, λάθος, λάθος] ή [πρόταση, true/false]
+  const know = (tip, list) => ({ tip, gen: R => { const x = R.pick(list); return typeof x[1] === 'boolean' ? { q: x[0], tf: x[1] } : { q: x[0], a: x[1], w: x.slice(2) }; } });
+
+  IL.math = { unit, fmt, gcd, lcm, know };
 }
