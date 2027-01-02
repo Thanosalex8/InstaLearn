@@ -6,14 +6,24 @@
     read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
     write(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ιδιωτική περιήγηση: παίζει χωρίς αποθήκευση */ } }
   };
-  const blank = () => ({ v: 1, points: 0, days: {}, seen: {}, quiz: {}, liked: [], saved: [], sel: {}, mode: 'learn', bookId: 'st-istoria-palio', sound: true });
+  const blank = () => ({ v: 1, points: 0, days: {}, seen: {}, quiz: {}, liked: [], saved: [], sel: {}, mode: 'learn', bookId: 'st-istoria-palio', sound: true, ist: 2 });
   const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
   const num = x => Number.isFinite(x) ? Math.max(0, Math.floor(x)) : 0;
+
+  // Ως τις 2/1/2027 τα 40 κεφάλαια του νέου βιβλίου Ιστορίας ήταν γραμμένα στο τωρινό. Η πρόοδος τα ακολουθεί, μία φορά.
+  function moveIstoria(raw) {
+    const mv = x => typeof x === 'string' ? x.replace(/^st-istoria-palio(?=\/|$)/, 'st-istoria-neo') : x;
+    const keys = o => isObj(o) ? Object.fromEntries(Object.entries(o).map(([k, v]) => [mv(k), v])) : o;
+    const list = a => Array.isArray(a) ? a.map(mv) : a;
+    const sel = keys(raw.sel); if (isObj(sel)) for (const b in sel) sel[b] = list(sel[b]);
+    return { ...raw, seen: keys(raw.seen), quiz: keys(raw.quiz), liked: list(raw.liked), saved: list(raw.saved), sel };
+  }
 
   // Κρατά μόνο ό,τι γνωρίζουμε, ώστε ένας χαλασμένος κωδικός να μη χαλάει την εφαρμογή.
   function clean(raw) {
     const s = blank();
     if (!isObj(raw)) return s;
+    if (raw.ist !== 2) raw = moveIstoria(raw);
     const ids = new Set(IL.catalog.chapters.map(c => c.id));
     const slides = new Set(IL.catalog.chapters.flatMap(c => [c.id, ...c.slides.map((_, i) => c.id + '#' + (i + 1))]));
     s.points = num(raw.points);
