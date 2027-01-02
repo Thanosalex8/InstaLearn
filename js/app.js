@@ -77,12 +77,12 @@
       <div class="ct"><p class="tag">${esc(ch.when)}</p><h2>${esc(ch.hook)}</h2>${im ? `<small class="cap">${esc(im.alt)}</small>` : ''}</div></div>`;
     if (s[0] === 'keys') return `<div class="sl keys paper"><h3>Κράτα αυτά τα 3</h3><ol>${ch.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ol><p class="go">Κάνε scroll κάτω για να δεις αν τα θυμάσαι ${ic('down')}</p></div>`;
     if ('rcs'.includes(s[0])) return langHTML(s, tone);
-    const txt = `<div class="tx"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>${cap}</div>`;
+    const txt = `<div class="tx"><h3>${esc(s[1])}</h3><p>${md(s[2])}</p>${cap}</div>`;
     const fig = ch.figures[i];
     if (fig) return `<div class="sl half ${tone}"><div class="fig">${fig.svg}</div>${txt}</div>`;
     if (s[0] === 'm') return `<div class="sl half mapsl">${'<div class="mapbox"></div>'}${txt}</div>`;
-    if (im) return `<div class="sl half ${tone}">${photo(im, 'top')}${s[0] === 'n' ? `<div class="tx"><h3 class="mid">${esc(s[1])}</h3><p>${esc(s[2])}</p>${cap}</div>` : txt}</div>`;
-    if (s[0] === 'n') return `<div class="sl num ${tone}"><h3 class="big" style="--n:${s[1].length}">${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`;
+    if (im) return `<div class="sl half ${tone}">${photo(im, 'top')}${s[0] === 'n' ? `<div class="tx"><h3 class="mid">${esc(s[1])}</h3><p>${md(s[2])}</p>${cap}</div>` : txt}</div>`;
+    if (s[0] === 'n') return `<div class="sl num ${tone}"><h3 class="big" style="--n:${s[1].length}">${esc(s[1])}</h3><p>${md(s[2])}</p></div>`;
     return `<div class="sl text ${tone}">${txt}</div>`;
   }
 
@@ -428,6 +428,7 @@
     istoria: ['Περίεργος νους', 'Εξερευνητής', 'Χαρτογράφος', 'Χρονικογράφος', 'Αρχειοφύλακας', 'Ιστορικός', 'Θρύλος της Ιστορίας'],
     glossa: ['Περίεργος νους', 'Κυνηγός λέξεων', 'Λύτης γρίφων', 'Παραμυθάς', 'Δημοσιογράφος', 'Συγγραφέας', 'Θρύλος των λέξεων'],
     fysika: ['Περίεργος νους', 'Παρατηρητής', 'Πειραματιστής', 'Εφευρέτης', 'Εξερευνητής της φύσης', 'Επιστήμονας', 'Θρύλος των πειραμάτων'],
+    geografia: ['Περίεργος νους', 'Ταξιδευτής', 'Πλοηγός', 'Χαρτογράφος', 'Εξερευνητής', 'Γεωγράφος', 'Θρύλος του πλανήτη'],
     mathimatika: ['Περίεργος νους', 'Μετρητής', 'Λογιστής του μυαλού', 'Λύτης γρίφων', 'Γεωμέτρης', 'Μαθηματικός', 'Θρύλος των αριθμών']
   };
   function meView() {
