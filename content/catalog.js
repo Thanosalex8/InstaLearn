@@ -35,6 +35,8 @@ IL.catalog = {
   // Βιβλία: ένα μάθημα μπορεί να έχει πολλές εκδόσεις δίπλα δίπλα.
   books: [
     { id: 'e-fysika-palio', subjectId: 'e-fysika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'g-istoria-palio', subjectId: 'g-istoria', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
+    { id: 'd-istoria-palio', subjectId: 'd-istoria', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
     { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
