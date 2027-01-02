@@ -97,7 +97,7 @@
   function carousel(sec, ch, start = 0) {
     const all = slidesOf(ch), n = all.length;
     sec.dataset.c = ch.color;
-    sec.innerHTML = `<header class="ph-h"><span class="av">${ch.label || ch.n}</span><div><strong>${esc(ch.short)}</strong><span>${esc(ch.where)} · ${esc(ch.when)}</span></div>
+    sec.innerHTML = `<header class="ph-h"><span class="av">${ch.no}</span><div><strong>${esc(ch.short)}</strong><span>${esc(ch.where)} · ${esc(ch.when)}</span></div>
         <button class="ib like" aria-label="Μου αρέσει">${ic('heart')}</button><button class="ib keep" aria-label="Αποθήκευση κάρτας">${ic('save')}</button></header>
       <div class="bars" aria-hidden="true">${all.map(() => '<i></i>').join('')}</div>
       <div class="car" tabindex="0" role="group" aria-roledescription="καρουζέλ" aria-label="${esc(ch.title)}">${all.map((s, i) => `<div class="cell" data-i="${i}">${slideHTML(ch, s, i)}</div>`).join('')}</div>
@@ -300,7 +300,7 @@
 
   function flash(sec, ch) {
     sec.dataset.c = ch.color;
-    sec.innerHTML = `<div class="qz fl"><p class="tag">Κεφάλαιο ${ch.label || ch.n} · Θυμάσαι;</p><h2>${esc(ch.short)}</h2><p class="hint">Πες από μέσα σου τρία πράγματα. Μετά άνοιξε την κάρτα.</p>
+    sec.innerHTML = `<div class="qz fl"><p class="tag">Κεφάλαιο ${ch.no} · Θυμάσαι;</p><h2>${esc(ch.short)}</h2><p class="hint">Πες από μέσα σου τρία πράγματα. Μετά άνοιξε την κάρτα.</p>
       <ol hidden>${ch.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ol><button class="rb nxt">Δείξε μου</button></div>`;
     const b = $('.nxt', sec); let open = false;
     b.onclick = () => { if (open) return nextPost(sec); open = true; $('ol', sec).hidden = false; b.innerHTML = 'Συνέχεια ' + ic('down'); };
@@ -396,7 +396,7 @@
       v.innerHTML = `<button class="crumb">${ic('prev')} ${IL.by('grades', sub.gradeId).name}</button><h1>${esc(sub.name)}</h1><p class="lead">Τσέκαρε τα κεφάλαια που θέλεις να δεις.</p>
         <div class="books">${IL.booksOf(sub.id).map(b => `<button data-b="${b.id}" ${IL.unitsOf(b.id).length ? '' : 'disabled'} aria-pressed="${b.id === book.id}"><strong>${esc(b.name)}</strong><span>${esc(b.note)}</span></button>`).join('')}</div>
         ${IL.unitsOf(book.id).map(u => { const cs = IL.chaptersOf(u.id); return `<section class="unit" data-c="${u.color}"><label class="uh"><input type="checkbox" data-u="${u.id}"><span class="bx">${ic('check')}</span><span><small>Ενότητα ${u.n} · ${cs.length} ${cs.length === 1 ? 'κεφάλαιο' : 'κεφάλαια'}</small><strong>${esc(u.title)}</strong></span></label>
-          ${cs.map(ch => { const p = Math.round(st.progress(ch) * 100); return `<label class="ch"><input type="checkbox" value="${ch.id}" ${sel.has(ch.id) ? 'checked' : ''}><span class="bx">${ic('check')}</span><span class="nm"><strong>${ch.label || ch.n}. ${esc(ch.short)}${IL.sceneOf(ch) ? ic('play') + '<span class="vh">με κινούμενη ιστορία</span>' : ''}</strong><small>${esc(ch.title === ch.short ? ch.when : ch.title)}</small></span><span class="pr" style="--p:${p}" aria-label="Πρόοδος ${p}%">${p === 100 ? ic('check') : p ? p + '%' : ''}</span></label>`; }).join('')}</section>`; }).join('')}
+          ${cs.map(ch => { const p = Math.round(st.progress(ch) * 100); return `<label class="ch"><input type="checkbox" value="${ch.id}" ${sel.has(ch.id) ? 'checked' : ''}><span class="bx">${ic('check')}</span><span class="nm"><strong>${ch.no}. ${esc(ch.short)}${IL.sceneOf(ch) ? ic('play') + '<span class="vh">με κινούμενη ιστορία</span>' : ''}</strong><small>${esc(ch.title === ch.short ? ch.when : ch.title)}</small></span><span class="pr" style="--p:${p}" aria-label="Πρόοδος ${p}%">${p === 100 ? ic('check') : p ? p + '%' : ''}</span></label>`; }).join('')}</section>`; }).join('')}
         <div class="start"><div class="seg" role="group" aria-label="Τρόπος"><button data-m="learn">Μαθαίνω</button><button data-m="review">Επανάληψη</button></div><button class="rb nxt" id="goBtn"></button></div>`;
       const sync = () => {
         const on = $$('.ch input:checked', v).map(i => i.value); st.s.sel[book.id] = on; st.save();
