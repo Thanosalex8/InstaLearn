@@ -18,7 +18,7 @@ IL.catalog = {
     { id: 'glossa', name: 'Γλώσσα', color: 'crimson', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Γραμματική, λεξιλόγιο και γράψιμο' } },
     { id: 'mathimatika', name: 'Μαθηματικά', color: 'pine', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Αριθμοί, αναλογίες και γεωμετρία' } },
     { id: 'meleti', name: 'Μελέτη Περιβάλλοντος', grades: ['a', 'b', 'g', 'd'] },
-    { id: 'fysika', name: 'Φυσικά', color: 'plum', grades: ['e', 'st'], about: { st: 'Ενέργεια, φύση, σώμα και πειράματα' } },
+    { id: 'fysika', name: 'Φυσικά', color: 'plum', grades: ['e', 'st'], about: { e: 'Ύλη, ενέργεια, θερμότητα, ρεύμα, φως και ήχος', st: 'Ενέργεια, φύση, σώμα και πειράματα' } },
     { id: 'geografia', name: 'Γεωγραφία', color: 'teal', grades: ['e', 'st'], about: { st: 'Η Γη, η φύση, οι άνθρωποι και οι ήπειροι' } },
     { id: 'kpa', name: 'Κοινωνική και Πολιτική Αγωγή', color: 'ochre', grades: ['e', 'st'], about: { st: 'Οικογένεια, δημοκρατία, Ευρώπη και δικαιώματα' } },
     { id: 'thriskeftika', name: 'Θρησκευτικά / Ηθική', color: 'indigo', grades: ['a', 'b', 'g', 'd', 'e', 'st'], about: { st: 'Πρώτοι χριστιανοί, Αγία Γραφή, λατρεία και μνημεία' } },
@@ -34,6 +34,7 @@ IL.catalog = {
 
   // Βιβλία: ένα μάθημα μπορεί να έχει πολλές εκδόσεις δίπλα δίπλα.
   books: [
+    { id: 'e-fysika-palio', subjectId: 'e-fysika', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-palio', subjectId: 'st-istoria', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
     { id: 'st-istoria-neo', subjectId: 'st-istoria', name: 'Νέο βιβλίο', note: 'Έρχεται το 2027-2028' },
     { id: 'st-glossa-palio', subjectId: 'st-glossa', name: 'Τωρινό βιβλίο', note: 'Αυτό που έχεις στο σχολείο' },
